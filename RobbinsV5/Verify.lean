@@ -12,9 +12,13 @@ public import RobbinsV5
 
 Generated and checked by AI systems.
 
-Prints the exact kernel axioms of all 35 public theorems in `RobbinsV5`
-(5 Palomar-compared theorems, 8 specification-bridge and base calibration theorems,
-and 22 pure-kernel `n = 5, m = 4` certificate theorems under `RobbinsV5.Cert.N5`).
+Queries the exact kernel axioms of the 35 explicitly listed theorems imported
+through the root module `RobbinsV5` (5 Palomar-compared theorems, 8
+specification-bridge and base calibration theorems, and 22 pure-kernel
+`n = 5, m = 4` certificate theorems under `RobbinsV5.Cert.N5`).
+`RobbinsV5/Sanity.lean` exposes 16 additional public theorems under the same
+namespace that are checked separately, and public definitions or
+compiler-generated auxiliary theorems are not separately queried here.
 Every theorem must depend only on the standard Lean 4 axioms
 `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `Lean.ofReduceBool`,
 zero `Lean.trustCompiler`).

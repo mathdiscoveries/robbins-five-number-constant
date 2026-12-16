@@ -98,7 +98,9 @@ theorem v5_lower_certified : (106240375709 : ℝ) / 2 ^ 36 ≤ v 5 := by
   refine le_trans ?_ h
   norm_num [Robbins.Cert.SO.K.DS]
 
-/-- Exact benchmark lower bound `3 / 2 <= v 5`, strictly separating `V(5)` above `3 / 2`. -/
+/-- Non-strict arithmetic lower bound `3 / 2 <= v 5`; strict separation of `V(5)` above `3 / 2`
+follows from `v5_lower_certified` together with the exact rational comparison
+`3 / 2 < 106240375709 / 2 ^ 36`. -/
 theorem v5_lower_three_halves : (3 / 2 : ℝ) ≤ v 5 := by
   refine le_trans ?_ v5_lower_certified
   norm_num

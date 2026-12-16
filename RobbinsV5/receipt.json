@@ -47,7 +47,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 108,
+      "line": 110,
       "kind": "division_operator",
       "declaration": "RobbinsV5.v5_lower_three_halves",
       "snippet": "theorem v5_lower_three_halves : (3 / 2 : ℝ) ≤ v 5",
@@ -62,7 +62,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 111,
+      "line": 113,
       "kind": "division_operator",
       "declaration": "RobbinsV5.v_ge_five_lower",
       "snippet": "theorem v_ge_five_lower (n : ℕ) (hn : 5 ≤ n) : (106240375709 : ℝ) / 2 ^ 36 ≤ v n",
@@ -77,7 +77,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 114,
+      "line": 116,
       "kind": "division_operator",
       "declaration": "RobbinsV5.v_ge_five_three_halves",
       "snippet": "theorem v_ge_five_three_halves (n : ℕ) (hn : 5 ≤ n) : (3 / 2 : ℝ) ≤ v n",
@@ -112,10 +112,10 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "RobbinsV5/Sanity.lean",
   "source_files": 26,
-  "sources_sha256": "a878ce3dd1b24bae5106262673706f1f357682b0f90247a8fdb466b2806b78a2",
+  "sources_sha256": "9e38aa8ecc38ab2b5c07f472a166c93ed9fedc72c0013ce7ce550c8646fb3207",
   "per_file_sha256": {
     "RobbinsV5.lean": "f8b8c46c124b747b9589c91eb464860cb9d10649a4246270a7d8feff1cd8254e",
-    "RobbinsV5/Bridge.lean": "74bed7a8bc90a414d65108cf6778b947a97784959eaf9cd72c0e044dd075b115",
+    "RobbinsV5/Bridge.lean": "300d7dba54049a60b9652805a13eb363a34209d1582648b71ded40b525742985",
     "RobbinsV5/Cert/N5/Chain.lean": "56888e7a0f2f8f666eb28c26097be9baaee4a8b8bc0b4394828d668360663bf0",
     "RobbinsV5/Cert/N5/Data/T0001.lean": "da2e278773e84d889f5e88432b33aa5810c3562cf40e4fff4902b645b21dd1c8",
     "RobbinsV5/Cert/N5/Data/T0002.lean": "5dea07d3b2426e40a6a09c11d2368ee2f37a5d0f5aca625cc94627cfd1447e0b",
@@ -139,10 +139,10 @@
     "RobbinsV5/Cert/N5/Step/S0005.lean": "5daf3b750bd76581f0d5a1036f205b888ad9d26e421815bd77df2a6cf7a873b8",
     "RobbinsV5/Defs.lean": "a1d9450f554b52bb1a5083d1143332e9f3042961829523b1ba6544a2bed7ca6a",
     "RobbinsV5/Sanity.lean": "b8d2d900c45fa8ea4c8f3c8a49ef0b6ea9cec0012e5b0a994e1edd6356402704",
-    "RobbinsV5/Verify.lean": "d1a36103572c59869a117fe2cdca3841c4a49624795fd88191be00bcfa89c02b"
+    "RobbinsV5/Verify.lean": "67b58549b1bc077ed5acdef91c4f95c52b9cfaf3707bc55926b1b115560c75b6"
   },
   "inputs_sha256": {
-    "RobbinsV5/Verify.lean": "d1a36103572c59869a117fe2cdca3841c4a49624795fd88191be00bcfa89c02b",
+    "RobbinsV5/Verify.lean": "67b58549b1bc077ed5acdef91c4f95c52b9cfaf3707bc55926b1b115560c75b6",
     "Robbins/Basic/Coord.lean": "cfafb8895d3f2bfeabe6f6694d82b3211bbeb5f82855610eb6ce7eccbf3a8764",
     "Robbins/Basic/Fubini.lean": "ce250717358fb9c057980afc8e87cee541a0e9da1608c6a86869b7446b0b1c30",
     "Robbins/Basic/Integrals.lean": "a267f113976ee790f6888081d90f5feadd71cfcfe66f880dac2bd4d935386ed7",
@@ -191,7 +191,7 @@
     "Robbins/Relax/Traj.lean": "414acc238f67bf52ed12cb47b3abc705295fe8bd133c940da822e72540c63d44",
     "Robbins/Statement.lean": "23e14a3a878bfc76e512548ce23c9e9d4baa7646dae4dbb3ad82654f2c1f8448",
     "RobbinsV5.lean": "f8b8c46c124b747b9589c91eb464860cb9d10649a4246270a7d8feff1cd8254e",
-    "RobbinsV5/Bridge.lean": "74bed7a8bc90a414d65108cf6778b947a97784959eaf9cd72c0e044dd075b115",
+    "RobbinsV5/Bridge.lean": "300d7dba54049a60b9652805a13eb363a34209d1582648b71ded40b525742985",
     "RobbinsV5/Cert/N5/Chain.lean": "56888e7a0f2f8f666eb28c26097be9baaee4a8b8bc0b4394828d668360663bf0",
     "RobbinsV5/Cert/N5/Data/T0001.lean": "da2e278773e84d889f5e88432b33aa5810c3562cf40e4fff4902b645b21dd1c8",
     "RobbinsV5/Cert/N5/Data/T0002.lean": "5dea07d3b2426e40a6a09c11d2368ee2f37a5d0f5aca625cc94627cfd1447e0b",

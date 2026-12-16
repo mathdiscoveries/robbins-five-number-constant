@@ -12,9 +12,11 @@ All 13 references verified live via Crossref, arXiv, or Zenodo APIs (2026-12-14)
   **Read depth:** Full paper (Sections 1–4, Theorem 2.2, Theorem 4.3) and pinned Lean 4 /
   Rust sources (`EvalKMain.lean` `le_v_of_chainSO`, `EvalKDefs.lean`, `RunMain.lean`,
   `Sound.lean` `le_v_of_tables`, `Spec.lean`, `Grid.lean`, `Relax/Defs.lean`,
-  `Relax/TheoremB.lean`, `code/soq/src/common.rs`). Direct Lake dependency providing
-  `Robbins/Statement.lean`, `Robbins/Mono/TheoremC.lean` (`Robbins.v_monotone`), and the
-  `Robbins/Cert/SO` second-order relaxation soundness framework.
+  `Relax/TheoremB.lean`, `code/soq/src/common.rs`). Vendored and pinned under `Robbins/`
+  (minimal reachable modules ported to Lean 4.35 `module` syntax, rather than a direct
+  Lake dependency), providing `Robbins/Statement.lean`, `Robbins/Mono/TheoremC.lean`
+  (`Robbins.v_monotone`), and the `Robbins/Cert/SO` second-order relaxation soundness
+  framework.
 
 ## Primary Literature Read in Full or at Author / Open Preprint Copy
 
@@ -25,8 +27,9 @@ All 13 references verified live via Crossref, arXiv, or Zenodo APIs (2026-12-14)
   (4.4)–(4.5), Tables 1–3) read; Crossref DOI verified. Confirms monotonicity
   $V(n) \le V(n+1)$, optimal memoryless upper bound $v_{\mathrm{ml}}(5) \approx 1.586131$,
   truncated-loss lower bounds $W_5^{(1)}, W_5^{(2)}, W_5^{(3)} \le V(5)$ with floating-point
-  values $1.3803$, $1.4991$, $1.5509$ reported without an error bound, and
-  $V_5 = W_5^{(4)} = 1.5710$.
+  values $1.3803$, $1.4991$, $1.5509$ reported without an error bound, and the numerical
+  estimate $V_5 = W_5^{(4)} \approx 1.5710$ (a floating-point estimate, not an exact
+  published value).
 - **F. T. Bruss and T. S. Ferguson (1996)**, *Half-prophets and Robbins' problem of
   minimizing the expected rank*, in *Athens Conference on Applied Probability and Time
   Series Analysis*, Vol. I, *Lecture Notes in Statist.* **114**, Springer, 1–17,
@@ -64,9 +67,8 @@ All 13 references verified live via Crossref, arXiv, or Zenodo APIs (2026-12-14)
 - **D. Assaf and E. Samuel-Cahn (1996)**, *The secretary problem: minimizing the expected
   rank with I.I.D. random variables*, *Advances in Applied Probability* **28**(3), 828–852,
   `https://doi.org/10.2307/1428183`.
-  **Read depth:** Crossref metadata verified; paywalled full text not read ($V(3)$ formula
-  and monotonicity confirmed via `dendievelswan2016` and `mt0svg2026`; $V(3)$ independently
-re-derived in reported external computations (not included in this standalone package)).
+  **Read depth:** Crossref metadata verified; paywalled full text not read ($V(3)$ closed
+  form and monotonicity cited via `dendievelswan2016` and `mt0svg2026`).
 - **F. T. Bruss (2005)**, *What is known about Robbins' problem?*, *J. Appl. Probab.*
   **42**(1), 108–120, `https://doi.org/10.1239/jap/1110381374`.
   **Read depth:** Crossref metadata and zbMATH review verified; paywalled full text not read

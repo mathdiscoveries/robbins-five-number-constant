@@ -22,32 +22,24 @@
       "path": "RobbinsV5/fidelity.json",
       "source_sha256": "a223036fa74dde855872605cd0917f4863180ca248ba2548efb2ecfee433739e",
       "source_lines": 261,
-      "reader_sha256": "c63cb72003af5be1c562aefacfd98d010a27dc897f4f36503654777610989784",
-      "reader_lines": 195,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "e87931d97073459365a84f0e7c7d5eeb8e21ae4fcc1e1968de1858111c5b4bc1",
+      "reader_lines": 196,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "RobbinsV5/receipt.json",
-      "source_sha256": "0ba5703e8913312537b7a3a3fff4bc5d5a1e44bbfa2cce6f0e4eb12fe0e1b658",
-      "source_lines": 1554,
-      "reader_sha256": "af8c691a4904e4edb93326527783cb221fa5f568c98dd1891adab5f4698aa92d",
+      "source_sha256": "463659c37414dc7d792f63e2d315f38881baa0afd3e6ab59733e319f1bffb05b",
+      "source_lines": 1566,
+      "reader_sha256": "98256c857abbc6d4bfca70754ead67c49c0c6108116169e32687866df3de4e9b",
       "reader_lines": 1388,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "5842f48fc4f7810272a038ad5f6bee681e36b1f0487103cf80191beb095fcbf7",
-      "source_lines": 319,
-      "reader_sha256": "08dc7d19ce33d723e80e19c9fa64473c28a6c35e33a5926d81df8877f6057811",
-      "reader_lines": 319,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "sources/references-checked.md",
-      "source_sha256": "087b615882d4f8f3635fd72d95d8c88dd818077b165765afc66349fe6f8866f2",
-      "source_lines": 88,
-      "reader_sha256": "f36c84e1b75b6d619013c958b5bef80e51b2c49c9f1343b2dc58267105439388",
-      "reader_lines": 88,
+      "source_sha256": "fdee9451d4b959699134abd78669196e2c5279a35c864f254d2cf56d257cb7ea",
+      "source_lines": 318,
+      "reader_sha256": "feea6d030717c69dcb0f5a08aaf5d1e4f87f33899c77cdfea6cdf748ca8fc49f",
+      "reader_lines": 318,
       "summary": "standalone reader metadata export"
     }
   ]

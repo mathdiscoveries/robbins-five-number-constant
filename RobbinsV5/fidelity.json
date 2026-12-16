@@ -3,7 +3,7 @@
   "target": "RobbinsV5",
   "spec_module": "Challenge",
   "spec_sha256": "2410ddc0ed56e8c5a48d2a23753bffe2087388e76c379669a9ee919ef1d8d558",
-  "sources_sha256": "a878ce3dd1b24bae5106262673706f1f357682b0f90247a8fdb466b2806b78a2",
+  "sources_sha256": "9e38aa8ecc38ab2b5c07f472a166c93ed9fedc72c0013ce7ce550c8646fb3207",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "stat-ml",
@@ -191,5 +191,6 @@
       "restriction_excerpts": [],
       "notes": "The real infimum ranges over all Rule (n + 1) at each positive length. It requires no optimizer. The convention v 0 = 0 is separate and outside all five claims."
     }
-  ]
+  ],
+  "shipped_source_files": 26
 }
