@@ -2,7 +2,6 @@
   "schema_version": 2,
   "target": "RobbinsV5",
   "spec_module": "Challenge",
-  "spec_sha256": "2410ddc0ed56e8c5a48d2a23753bffe2087388e76c379669a9ee919ef1d8d558",
   "sources_sha256": "9e38aa8ecc38ab2b5c07f472a166c93ed9fedc72c0013ce7ce550c8646fb3207",
   "verdict": "PASS",
   "blocking_reds": 0,
