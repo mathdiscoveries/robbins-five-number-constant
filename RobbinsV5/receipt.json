@@ -1,0 +1,1388 @@
+{
+  "status": "PASS",
+  "verify_file": "RobbinsV5/Verify.lean",
+  "print_axioms_statements": 35,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "RobbinsV5.Rule.expectedRank",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "RobbinsV5.v",
+      "details": [
+        "iInf"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 105,
+      "kind": "division_operator",
+      "declaration": "RobbinsV5.v5_lower_certified",
+      "snippet": "theorem v5_lower_certified : (106240375709 : ℝ) / 2 ^ 36 ≤ v 5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 108,
+      "kind": "division_operator",
+      "declaration": "RobbinsV5.v5_lower_three_halves",
+      "snippet": "theorem v5_lower_three_halves : (3 / 2 : ℝ) ≤ v 5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 111,
+      "kind": "division_operator",
+      "declaration": "RobbinsV5.v_ge_five_lower",
+      "snippet": "theorem v_ge_five_lower (n : ℕ) (hn : 5 ≤ n) : (106240375709 : ℝ) / 2 ^ 36 ≤ v n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 114,
+      "kind": "division_operator",
+      "declaration": "RobbinsV5.v_ge_five_three_halves",
+      "snippet": "theorem v_ge_five_three_halves (n : ℕ) (hn : 5 ≤ n) : (3 / 2 : ℝ) ≤ v n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 5,
+    "exact_lean_claims": 5,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 5,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "RobbinsV5",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "RobbinsV5/Sanity.lean",
+  "source_files": 26,
+  "sources_sha256": "a878ce3dd1b24bae5106262673706f1f357682b0f90247a8fdb466b2806b78a2",
+  "per_file_sha256": {
+    "RobbinsV5.lean": "f8b8c46c124b747b9589c91eb464860cb9d10649a4246270a7d8feff1cd8254e",
+    "RobbinsV5/Bridge.lean": "74bed7a8bc90a414d65108cf6778b947a97784959eaf9cd72c0e044dd075b115",
+    "RobbinsV5/Cert/N5/Chain.lean": "56888e7a0f2f8f666eb28c26097be9baaee4a8b8bc0b4394828d668360663bf0",
+    "RobbinsV5/Cert/N5/Data/T0001.lean": "da2e278773e84d889f5e88432b33aa5810c3562cf40e4fff4902b645b21dd1c8",
+    "RobbinsV5/Cert/N5/Data/T0002.lean": "5dea07d3b2426e40a6a09c11d2368ee2f37a5d0f5aca625cc94627cfd1447e0b",
+    "RobbinsV5/Cert/N5/Data/T0003.lean": "a3689f42e73e716e7288d7bac813e7386ab5f3a9e4d866e433e1fb264a521064",
+    "RobbinsV5/Cert/N5/Data/T0004.lean": "26f563ca556121455bf8cbaa3868ef4514b4a2459d13e92a82709233444bf1d6",
+    "RobbinsV5/Cert/N5/Data/T0005.lean": "972188727de6daa1c559d7c71b04534549567b1a042eb67f11dcae2b87ec4344",
+    "RobbinsV5/Cert/N5/Final.lean": "bdfe6e10987b8c1f1762e3750197186263b83112cc0f83155aaa1144ea158fa6",
+    "RobbinsV5/Cert/N5/Grid.lean": "e90d09f2b0a5b398a59b913bb2c4a300e2aa1769c52f510097f897739747651d",
+    "RobbinsV5/Cert/N5/Step/S0001_00.lean": "8d10a3f81fa0ce425aee1085ccf526f0dd638ed9145dd93684a42fc93a3d037b",
+    "RobbinsV5/Cert/N5/Step/S0001_01.lean": "fef3e3a5bdab8aa23e20970a5f80b8992ad70da9654b84c043260a31ebb98c45",
+    "RobbinsV5/Cert/N5/Step/S0001_02.lean": "de6c6e95c8047cbecd97873a38067ca3f37703a86dfc3c1e33512161f2e32f3d",
+    "RobbinsV5/Cert/N5/Step/S0001_03.lean": "0d00b653e031c5f09526109d73469912bb5bc81f2f521a93312ed08d4d479bb7",
+    "RobbinsV5/Cert/N5/Step/S0002_00.lean": "a45b7f3fd95a12b1883f9074fb2bca22a8058e43be2a1c84a37d353bdcf42127",
+    "RobbinsV5/Cert/N5/Step/S0002_01.lean": "7c77c71aafd26dce04b8c710dbbdcb743cd181bc190b8910bed892792f1db1ed",
+    "RobbinsV5/Cert/N5/Step/S0002_02.lean": "7bf90b06d35b034d50f43471f6ddf9214ded4c9d8a3c5d221785c7c32f811ccb",
+    "RobbinsV5/Cert/N5/Step/S0002_03.lean": "37b53244596ce68eba928f5f71b19ad0e56aa5f38c3e30746e518bd1ef102fbb",
+    "RobbinsV5/Cert/N5/Step/S0003_00.lean": "4c0d2fb0c90aab7898a8f4407e7303993ae7e1471f210f82bf7de4a75c29dbb0",
+    "RobbinsV5/Cert/N5/Step/S0003_01.lean": "5a2b6ee95f36cbf0cee950262f4dc6accfdcbb65ca5c79323eda53260318b378",
+    "RobbinsV5/Cert/N5/Step/S0004_00.lean": "51e1c48cab5521fc9c0195396b962d1422bf41a5062a0a92c81e172a60699445",
+    "RobbinsV5/Cert/N5/Step/S0004_01.lean": "1af866fbfa8f8de089fac913dc2133f32d5e7e3f0bc2cda8ab8f3041afaf8162",
+    "RobbinsV5/Cert/N5/Step/S0005.lean": "5daf3b750bd76581f0d5a1036f205b888ad9d26e421815bd77df2a6cf7a873b8",
+    "RobbinsV5/Defs.lean": "a1d9450f554b52bb1a5083d1143332e9f3042961829523b1ba6544a2bed7ca6a",
+    "RobbinsV5/Sanity.lean": "b8d2d900c45fa8ea4c8f3c8a49ef0b6ea9cec0012e5b0a994e1edd6356402704",
+    "RobbinsV5/Verify.lean": "d1a36103572c59869a117fe2cdca3841c4a49624795fd88191be00bcfa89c02b"
+  },
+  "inputs_sha256": {
+    "RobbinsV5/Verify.lean": "d1a36103572c59869a117fe2cdca3841c4a49624795fd88191be00bcfa89c02b",
+    "Robbins/Basic/Coord.lean": "cfafb8895d3f2bfeabe6f6694d82b3211bbeb5f82855610eb6ce7eccbf3a8764",
+    "Robbins/Basic/Fubini.lean": "ce250717358fb9c057980afc8e87cee541a0e9da1608c6a86869b7446b0b1c30",
+    "Robbins/Basic/Integrals.lean": "a267f113976ee790f6888081d90f5feadd71cfcfe66f880dac2bd4d935386ed7",
+    "Robbins/Basic/Payoff.lean": "ca61873f609e15698613d5bb8ee0d0af0d196dea8d197d5749fb845f24a0a4f6",
+    "Robbins/Basic/Rank.lean": "2056b25bf06467e4eadb1ce95e9eb1b3e607e3e39e668a7b0dc06a67d6de23db",
+    "Robbins/Basic/Time.lean": "5cb72ad30c2ab01f4777d9a846a233f214ac3fcd7c0be7e7283031774cf4ea76",
+    "Robbins/Basic/Verification.lean": "b1f3ac1c04c5141bc5e0722d50bb8ab3fe5d6192e293f362173de5ba75b6d2c0",
+    "Robbins/Cert/Eval.lean": "38211dae8850e24acf5dd17dc83d0479539e4b0f3d1feab2db85c698fccf7b96",
+    "Robbins/Cert/EvalK.lean": "cf45e50c75356e3d123a2c70288f3c419e5764d64fe38c92d5756f864d26d7ed",
+    "Robbins/Cert/EvalM2.lean": "63b8fa05c8b6b99ba9375ec580111274f0e3743ea329fd97dff8e4ebf6cc55dc",
+    "Robbins/Cert/EvalM2Eq.lean": "c40fd78340aa47c9e37e63487a89688d11e651e1a07d0bb10af773c6d826a8ef",
+    "Robbins/Cert/Grid.lean": "5c130380976e3d774f575f39b6b70db49cb361b65d617d1e0e91f4bfcd211d9b",
+    "Robbins/Cert/SO/EvalK.lean": "f0b603a49c8e3a1535be9abc22c02c51cff631ae443e37587c69f3c7eedbe395",
+    "Robbins/Cert/SO/EvalKBound.lean": "deda6bde52fa81194caa4d8d5cfc1fdc02a1b1920f56eb9bc3285708a6bff345",
+    "Robbins/Cert/SO/EvalKChain.lean": "796df2d6ebb6ec2aaca313ec913e74774b63199c6e7d2579bb4acef8e036c030",
+    "Robbins/Cert/SO/EvalKCtx.lean": "7b9f2e5eb7cfd894d51b38dbd9e944a68d22876149ad6f50745cde78c75e8fe4",
+    "Robbins/Cert/SO/EvalKDefs.lean": "b396055804b306afc7d00cb9871dc9083b5563c26a546cc9d447d0449a0729e0",
+    "Robbins/Cert/SO/EvalKMain.lean": "9bb324f5cc41a1dd0db41a0b672f5a45fb4d950411577644048c8e92de57aaf3",
+    "Robbins/Cert/SO/EvalKPack.lean": "5c003e285128070d0c757df51c5ba7139dfe1e5b9ab1cfdb3cbbdfad8411512b",
+    "Robbins/Cert/SO/EvalKPre.lean": "737fa9d8fca3ee57f71adbeebeba1baa7090b2293ef31b5cca4f61fa2a646c41",
+    "Robbins/Cert/SO/EvalKSound.lean": "66a2a3e41172560c21c74138d448f1aa5c537ab3b2c913469042d46c4ff032a5",
+    "Robbins/Cert/SO/EvalKStep.lean": "8a67314d8aa9951a1814f973f57846ea27af9c814fdd341bde9ab4b61a3d86db",
+    "Robbins/Cert/SO/EvalKTop.lean": "21766285da2d71eaf5a106e7a1ad8c4b73c226ffd3799f60be2075835799749b",
+    "Robbins/Cert/SO/EvalKVar.lean": "f69f061b46102d05f0b321b1fc2e205db6b6160a957c7c31fbcd19d287548f76",
+    "Robbins/Cert/SO/RunMain.lean": "80575dd181f22b6a9e96668c8f8f1984d6ba10dc79b5c5e0c2fb529d283cf87e",
+    "Robbins/Cert/SO/Sound.lean": "be2894ce20452c969d4466056fad0ee4519a156cdf98a71fac765df06cbdb369",
+    "Robbins/Cert/SO/SoundArith.lean": "cc262c21835313771588a7d8231ea1aad78dac881ff2e010a9d863aff6a5b2f0",
+    "Robbins/Cert/SO/SoundCell.lean": "50415a41a2a2c5dbdfddb640e35eee1650d61d65c82b79ec16ae5afcef191af2",
+    "Robbins/Cert/SO/SoundGrid.lean": "6c38e5108a963695a89c6f76f3107d9fc689eb89c8f531b1f167b65142794b4c",
+    "Robbins/Cert/SO/SoundList.lean": "c13ed1f05809fef844403eadb25330a6a64f2a210e86d3d4c826e95544843819",
+    "Robbins/Cert/SO/SoundRec.lean": "86e6d520a3f0b962c4e853f6575726906e422af01f43bd5dbb9e9270e18f22ef",
+    "Robbins/Cert/SO/Spec.lean": "c802f382b3a733ec35b78ccb3914ec7e236dc074f3fbdd28ce7e29f4460e3951",
+    "Robbins/Cert/SO/SpecOk.lean": "4d0d89747b6219e7942e062eda61eb5fe71d59af4d7d28e83c42b2a693b61de0",
+    "Robbins/Cert/SoundGrid.lean": "c3912d4a0c94e03f003b81f54da7f403505598b35c689a5901a4a29ed2dd35db",
+    "Robbins/Cert/SoundState.lean": "d6e539247bbc2ce0a640ca3fbd42a995db6faa87fd2c2fb55c20ff8322b08137",
+    "Robbins/Cert/Spec.lean": "1c75be57357d7dea38e6005a18e1fd7bf09fa9f690689ce88b215bba8538298b",
+    "Robbins/Cert/SpecArith.lean": "b91a3e9125524a269bc039ce5be4d33061130f15547809531eb462f6ad19a4b5",
+    "Robbins/Cert/SpecArithDefs.lean": "6ee3a6e4a008e87986f56e22bbd5cc54f20cb94da3ae867db375caebb4af3f59",
+    "Robbins/Mono/Basic.lean": "8f88f79dcea334264ecde197dc025bfdae4b173cc3dbc5fbb3363da556502b83",
+    "Robbins/Mono/Compare.lean": "72a0d58ef83f7bc3f1e65c65ebd6de515c22b1973ca188a96760144ddcbbf939",
+    "Robbins/Mono/Defs.lean": "cc4f9536a90d9ee15a8279b41e89824ff58b9c54c58d6f7fd0ae078ff62ca6fc",
+    "Robbins/Mono/TheoremC.lean": "d1b089929a8f4b90618accdf3db30240f3bbfdda173f6153115ffe86a60dc702",
+    "Robbins/Relax/Defs.lean": "89e352abc7b860e90006f20b3fcb29f2538159e1adb0de1ec7d32938c3f0c7e5",
+    "Robbins/Relax/Order.lean": "536b23dfcf66abda16cf7897098bfc3656992c59748ef52a44bc2b901810a3e1",
+    "Robbins/Relax/TheoremB.lean": "de8d1465810dd7e79f86ae1a7c5fae71e21a234dbb14d7c701f2e01b04d037a6",
+    "Robbins/Relax/Traj.lean": "414acc238f67bf52ed12cb47b3abc705295fe8bd133c940da822e72540c63d44",
+    "Robbins/Statement.lean": "23e14a3a878bfc76e512548ce23c9e9d4baa7646dae4dbb3ad82654f2c1f8448",
+    "RobbinsV5.lean": "f8b8c46c124b747b9589c91eb464860cb9d10649a4246270a7d8feff1cd8254e",
+    "RobbinsV5/Bridge.lean": "74bed7a8bc90a414d65108cf6778b947a97784959eaf9cd72c0e044dd075b115",
+    "RobbinsV5/Cert/N5/Chain.lean": "56888e7a0f2f8f666eb28c26097be9baaee4a8b8bc0b4394828d668360663bf0",
+    "RobbinsV5/Cert/N5/Data/T0001.lean": "da2e278773e84d889f5e88432b33aa5810c3562cf40e4fff4902b645b21dd1c8",
+    "RobbinsV5/Cert/N5/Data/T0002.lean": "5dea07d3b2426e40a6a09c11d2368ee2f37a5d0f5aca625cc94627cfd1447e0b",
+    "RobbinsV5/Cert/N5/Data/T0003.lean": "a3689f42e73e716e7288d7bac813e7386ab5f3a9e4d866e433e1fb264a521064",
+    "RobbinsV5/Cert/N5/Data/T0004.lean": "26f563ca556121455bf8cbaa3868ef4514b4a2459d13e92a82709233444bf1d6",
+    "RobbinsV5/Cert/N5/Data/T0005.lean": "972188727de6daa1c559d7c71b04534549567b1a042eb67f11dcae2b87ec4344",
+    "RobbinsV5/Cert/N5/Final.lean": "bdfe6e10987b8c1f1762e3750197186263b83112cc0f83155aaa1144ea158fa6",
+    "RobbinsV5/Cert/N5/Grid.lean": "e90d09f2b0a5b398a59b913bb2c4a300e2aa1769c52f510097f897739747651d",
+    "RobbinsV5/Cert/N5/Step/S0001_00.lean": "8d10a3f81fa0ce425aee1085ccf526f0dd638ed9145dd93684a42fc93a3d037b",
+    "RobbinsV5/Cert/N5/Step/S0001_01.lean": "fef3e3a5bdab8aa23e20970a5f80b8992ad70da9654b84c043260a31ebb98c45",
+    "RobbinsV5/Cert/N5/Step/S0001_02.lean": "de6c6e95c8047cbecd97873a38067ca3f37703a86dfc3c1e33512161f2e32f3d",
+    "RobbinsV5/Cert/N5/Step/S0001_03.lean": "0d00b653e031c5f09526109d73469912bb5bc81f2f521a93312ed08d4d479bb7",
+    "RobbinsV5/Cert/N5/Step/S0002_00.lean": "a45b7f3fd95a12b1883f9074fb2bca22a8058e43be2a1c84a37d353bdcf42127",
+    "RobbinsV5/Cert/N5/Step/S0002_01.lean": "7c77c71aafd26dce04b8c710dbbdcb743cd181bc190b8910bed892792f1db1ed",
+    "RobbinsV5/Cert/N5/Step/S0002_02.lean": "7bf90b06d35b034d50f43471f6ddf9214ded4c9d8a3c5d221785c7c32f811ccb",
+    "RobbinsV5/Cert/N5/Step/S0002_03.lean": "37b53244596ce68eba928f5f71b19ad0e56aa5f38c3e30746e518bd1ef102fbb",
+    "RobbinsV5/Cert/N5/Step/S0003_00.lean": "4c0d2fb0c90aab7898a8f4407e7303993ae7e1471f210f82bf7de4a75c29dbb0",
+    "RobbinsV5/Cert/N5/Step/S0003_01.lean": "5a2b6ee95f36cbf0cee950262f4dc6accfdcbb65ca5c79323eda53260318b378",
+    "RobbinsV5/Cert/N5/Step/S0004_00.lean": "51e1c48cab5521fc9c0195396b962d1422bf41a5062a0a92c81e172a60699445",
+    "RobbinsV5/Cert/N5/Step/S0004_01.lean": "1af866fbfa8f8de089fac913dc2133f32d5e7e3f0bc2cda8ab8f3041afaf8162",
+    "RobbinsV5/Cert/N5/Step/S0005.lean": "5daf3b750bd76581f0d5a1036f205b888ad9d26e421815bd77df2a6cf7a873b8",
+    "RobbinsV5/Defs.lean": "a1d9450f554b52bb1a5083d1143332e9f3042961829523b1ba6544a2bed7ca6a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d7ee57ef49b13bf3f88a8ea821a379867b0a5c7cd6e17f2c6f28631cbc2649c6"
+  },
+  "per_file_code_signatures": {
+    "RobbinsV5.lean": {
+      "code_sha256": "acdfae98a9315703d7c59d9e50754d5c8e374c52d92fbb2546d2db0c2709bbab",
+      "code_lines": 4,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Bridge.lean": {
+      "code_sha256": "5b140bd0a5465a95a134a4cecfb4f0d0316143c78d82c63dafb08f9ff470d729",
+      "code_lines": 75,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Chain.lean": {
+      "code_sha256": "1b09003f436f856bdf0b658b3b37f52eaf152c4b196ada461cb7f7354f8dfab8",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Data/T0001.lean": {
+      "code_sha256": "01212e8d6694a60b171769737752a35bf4cc3cc667738896afe6a91bd6784d58",
+      "code_lines": 93,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Data/T0002.lean": {
+      "code_sha256": "629c76bcf735d62bf94feb7c8a1e6dfca10c3079aad6630a084734deaf25f6c6",
+      "code_lines": 93,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Data/T0003.lean": {
+      "code_sha256": "8b7c37c6d6839e8552c6a43fe0d62e79f36bc5a927affae8ca0bb42c3764cf3e",
+      "code_lines": 70,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Data/T0004.lean": {
+      "code_sha256": "8c419be6fadc5d4be555e207e1015956cb568cf678dbd504dee2413585696e63",
+      "code_lines": 38,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Data/T0005.lean": {
+      "code_sha256": "a47d161340e98b053f3047514ee681fc5bcbec7be649e6d1bea86ab1de6d81e6",
+      "code_lines": 15,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Final.lean": {
+      "code_sha256": "14214744a06156c9e6a393b941e7ff6be0365fea7241758a75fd129996f4d143",
+      "code_lines": 23,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Grid.lean": {
+      "code_sha256": "2d2c767ac4532889e9f0654815e8244d727bc2d3f3a662db55f6ff14e9d2dff1",
+      "code_lines": 7,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0001_00.lean": {
+      "code_sha256": "89e0f7ef7613976434731e00bdfb4d8004aa0bc6f2b46cbdb5d0fe367dc7cd12",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0001_01.lean": {
+      "code_sha256": "2483b78f9d2ad8bb5c9d3c718e87007190649b6c6946bd276aedcfc809dcb980",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0001_02.lean": {
+      "code_sha256": "7c57bffc22b7b18034ab541e9e1ddfd524e7c742006623a80247131ef6cbcd89",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0001_03.lean": {
+      "code_sha256": "e4a58c102b94a040e05c5d8985bcf1d562045457cd827e0f0fce440c903fd8fe",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0002_00.lean": {
+      "code_sha256": "2761792f1d574f57da8bad1a92bcd9085f5f1d0c35a82cd06a33440514b424da",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0002_01.lean": {
+      "code_sha256": "8e6887bd427683bde7c58489c2090e36723f0e56e6603a67b5a6b1230cc6a3c8",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0002_02.lean": {
+      "code_sha256": "a6dd4754aa3057c687ea1e920025af3027a6fda574f165325c40afe27d665a1b",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0002_03.lean": {
+      "code_sha256": "f80b554ecb8d5a9ae09290b5f90a8c115c95267c3d9507ca63c4f1b2baeba90a",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0003_00.lean": {
+      "code_sha256": "ae10927d794bcbf890607e2a4134b914567e9dd196afdcd8c5368bec5d688d24",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0003_01.lean": {
+      "code_sha256": "e63ec3f421b27afed71a9829147c8f516e52e38c0d4677ce1e0f100525495da2",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0004_00.lean": {
+      "code_sha256": "f2042dd2639a3e0a4e51d6e2ede3ef78551ba1f1b3af7c7e0a4b2e95d9fc3908",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0004_01.lean": {
+      "code_sha256": "fb1606100fba64f3e9dc223717863cd29d192d76d6aa47e6a52926839b76eade",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Cert/N5/Step/S0005.lean": {
+      "code_sha256": "b5c64b48aabf8337e9d5a1c1aded94ef6497981954894018a4f02a281d96e531",
+      "code_lines": 9,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Defs.lean": {
+      "code_sha256": "9597906d03f922b1d6006ecda4e8b7802027d74b02e97b7ded7b0d9dbd3da8b0",
+      "code_lines": 39,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Sanity.lean": {
+      "code_sha256": "782dbd14f03fce24094c7a19fb89ae3c53a45ccb0c6d5693b82debf54acf7ee8",
+      "code_lines": 68,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RobbinsV5/Verify.lean": {
+      "code_sha256": "545676ae450c25c01734364fd425c5db919f810a6ee4b2546f6bb8550c401c3e",
+      "code_lines": 37,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d7ee57ef49b13bf3f88a8ea821a379867b0a5c7cd6e17f2c6f28631cbc2649c6",
+    "lakefile.toml": "c704e23ea0fffc379346619d5b92b02a324c917847b05ce8a3f66974c96a44f4"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "RobbinsV5.sanity_rule_rank_pos",
+      "RobbinsV5.v_ge_five_three_halves_nonvacuous",
+      "RobbinsV5.sanity_rule_neg",
+      "RobbinsV5.sanity_rule_time_pos",
+      "RobbinsV5.sanity_law_neg",
+      "RobbinsV5.sanity_law_pos",
+      "RobbinsV5.sanity_history_neg",
+      "RobbinsV5.sanity_rule_expectedRank_neg",
+      "RobbinsV5.sanity_rule_pos",
+      "RobbinsV5.sanity_history_pos",
+      "RobbinsV5.sanity_rule_rank_neg",
+      "RobbinsV5.sanity_v_neg",
+      "RobbinsV5.sanity_rule_time_neg",
+      "RobbinsV5.sanity_v_pos",
+      "RobbinsV5.v_ge_five_lower_nonvacuous",
+      "RobbinsV5.sanity_rule_expectedRank_pos"
+    ],
+    "nonvacuous_witnesses": 2,
+    "positive_tests": 7,
+    "negative_tests": 7,
+    "errors": []
+  },
+  "declarations_verified": 35,
+  "axioms_stdout_sha256": "a8e6586f8e016e8533ae504631afbafde8476b7931583dfa16f80f75f8a1f52d",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "RobbinsV5.Cert.N5.C0001": "Eq (Robbins.Cert.SO.K.checkStep RobbinsV5.Cert.N5.grid 1 RobbinsV5.Cert.N5.Data.T0002 RobbinsV5.Cert.N5.Data.T0001)   Bool.true",
+      "RobbinsV5.Cert.N5.C0002": "Eq (Robbins.Cert.SO.K.checkStep RobbinsV5.Cert.N5.grid 2 RobbinsV5.Cert.N5.Data.T0003 RobbinsV5.Cert.N5.Data.T0002)   Bool.true",
+      "RobbinsV5.Cert.N5.C0003": "Eq (Robbins.Cert.SO.K.checkStep RobbinsV5.Cert.N5.grid 3 RobbinsV5.Cert.N5.Data.T0004 RobbinsV5.Cert.N5.Data.T0003)   Bool.true",
+      "RobbinsV5.Cert.N5.C0004": "Eq (Robbins.Cert.SO.K.checkStep RobbinsV5.Cert.N5.grid 4 RobbinsV5.Cert.N5.Data.T0005 RobbinsV5.Cert.N5.Data.T0004)   Bool.true",
+      "RobbinsV5.Cert.N5.S0001_00": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 1 RobbinsV5.Cert.N5.Data.T0002 RobbinsV5.Cert.N5.Data.T0001 0 60)   Bool.true",
+      "RobbinsV5.Cert.N5.S0001_01": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 1 RobbinsV5.Cert.N5.Data.T0002 RobbinsV5.Cert.N5.Data.T0001 60     62)   Bool.true",
+      "RobbinsV5.Cert.N5.S0001_02": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 1 RobbinsV5.Cert.N5.Data.T0002 RobbinsV5.Cert.N5.Data.T0001 62     82)   Bool.true",
+      "RobbinsV5.Cert.N5.S0001_03": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 1 RobbinsV5.Cert.N5.Data.T0002 RobbinsV5.Cert.N5.Data.T0001 82     RobbinsV5.Cert.N5.Data.T0001.length)   Bool.true",
+      "RobbinsV5.Cert.N5.S0002_00": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 2 RobbinsV5.Cert.N5.Data.T0003 RobbinsV5.Cert.N5.Data.T0002 0 60)   Bool.true",
+      "RobbinsV5.Cert.N5.S0002_01": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 2 RobbinsV5.Cert.N5.Data.T0003 RobbinsV5.Cert.N5.Data.T0002 60     62)   Bool.true",
+      "RobbinsV5.Cert.N5.S0002_02": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 2 RobbinsV5.Cert.N5.Data.T0003 RobbinsV5.Cert.N5.Data.T0002 62     82)   Bool.true",
+      "RobbinsV5.Cert.N5.S0002_03": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 2 RobbinsV5.Cert.N5.Data.T0003 RobbinsV5.Cert.N5.Data.T0002 82     RobbinsV5.Cert.N5.Data.T0002.length)   Bool.true",
+      "RobbinsV5.Cert.N5.S0003_00": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 3 RobbinsV5.Cert.N5.Data.T0004 RobbinsV5.Cert.N5.Data.T0003 0 44)   Bool.true",
+      "RobbinsV5.Cert.N5.S0003_01": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 3 RobbinsV5.Cert.N5.Data.T0004 RobbinsV5.Cert.N5.Data.T0003 44     RobbinsV5.Cert.N5.Data.T0003.length)   Bool.true",
+      "RobbinsV5.Cert.N5.S0004_00": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 4 RobbinsV5.Cert.N5.Data.T0005 RobbinsV5.Cert.N5.Data.T0004 0 20)   Bool.true",
+      "RobbinsV5.Cert.N5.S0004_01": "Eq   (Robbins.Cert.SO.K.checkRange RobbinsV5.Cert.N5.grid 4 RobbinsV5.Cert.N5.Data.T0005 RobbinsV5.Cert.N5.Data.T0004 20     RobbinsV5.Cert.N5.Data.T0004.length)   Bool.true",
+      "RobbinsV5.Cert.N5.S0005": "Eq (Robbins.Cert.SO.K.checkLast RobbinsV5.Cert.N5.grid RobbinsV5.Cert.N5.Data.T0005) Bool.true",
+      "RobbinsV5.Cert.N5.chain": "Robbins.Cert.SO.K.ChainSO RobbinsV5.Cert.N5.grid 1   (List.cons RobbinsV5.Cert.N5.Data.T0001     (List.cons RobbinsV5.Cert.N5.Data.T0002       (List.cons RobbinsV5.Cert.N5.Data.T0003         (List.cons RobbinsV5.Cert.N5.Data.T0004 (List.cons RobbinsV5.Cert.N5.Data.T0005 List.nil)))))",
+      "RobbinsV5.Cert.N5.grid_ok": "Eq (Robbins.Cert.SO.ok Robbins.Cert.SO.K.DS RobbinsV5.Cert.N5.grid) Bool.true",
+      "RobbinsV5.Cert.N5.le_v": "Real.instLE.le (instHDiv.hDiv (Nat.cast 106240375709) Robbins.Cert.SO.K.DS.cast) (Robbins.v 5)",
+      "RobbinsV5.Cert.N5.relaxed": "Exists fun u => Eq (u.u 1 fun x => 1) (instHDiv.hDiv (Nat.cast 106240375709) Robbins.Cert.SO.K.DS.cast)",
+      "RobbinsV5.Cert.N5.value": "Eq (Robbins.Cert.SO.K.uhOf 3 RobbinsV5.Cert.N5.Data.T0001 fun x => RobbinsV5.Cert.N5.grid.cnt 1) 106240375709",
+      "RobbinsV5.history_eq": "∀ {n : Nat} (x : Fin n → Real) (t : Fin n), Eq (RobbinsV5.history x t) (Robbins.history x t)",
+      "RobbinsV5.law_eq": "∀ (n : Nat), Eq (RobbinsV5.law n) (Robbins.law n)",
+      "RobbinsV5.rule_expectedRank_eq": "∀ {n : Nat} (r : RobbinsV5.Rule (instHAdd.hAdd n 1)),   Eq r.expectedRank (EquivLike.toFunLike.coe (RobbinsV5.ruleEquiv (instHAdd.hAdd n 1)) r).expectedRank",
+      "RobbinsV5.rule_one_expectedRank": "∀ (r : RobbinsV5.Rule 1), Eq r.expectedRank 1",
+      "RobbinsV5.rule_one_rank": "∀ (r : RobbinsV5.Rule 1) (x : Fin 1 → Real), Eq (r.rank x) 1",
+      "RobbinsV5.rule_rank_eq": "∀ {n : Nat} (r : RobbinsV5.Rule (instHAdd.hAdd n 1)) (x : Fin (instHAdd.hAdd n 1) → Real),   Eq (r.rank x) ((EquivLike.toFunLike.coe (RobbinsV5.ruleEquiv (instHAdd.hAdd n 1)) r).rank x)",
+      "RobbinsV5.rule_time_eq": "∀ {n : Nat} (r : RobbinsV5.Rule (instHAdd.hAdd n 1)) (x : Fin (instHAdd.hAdd n 1) → Real),   Eq (r.time x) ((EquivLike.toFunLike.coe (RobbinsV5.ruleEquiv (instHAdd.hAdd n 1)) r).time x)",
+      "RobbinsV5.v5_lower_certified": "Real.instLE.le (instHDiv.hDiv 106240375709 (instHPow.hPow 2 36)) (RobbinsV5.v 5)",
+      "RobbinsV5.v5_lower_three_halves": "Real.instLE.le (3 / 2) (RobbinsV5.v 5)",
+      "RobbinsV5.v_eq_robbins_v": "∀ (n : Nat), Eq (RobbinsV5.v n) (Robbins.v n)",
+      "RobbinsV5.v_ge_five_lower": "∀ (n : Nat), instLENat.le 5 n → Real.instLE.le (instHDiv.hDiv 106240375709 (instHPow.hPow 2 36)) (RobbinsV5.v n)",
+      "RobbinsV5.v_ge_five_three_halves": "∀ (n : Nat), instLENat.le 5 n → Real.instLE.le (3 / 2) (RobbinsV5.v n)",
+      "RobbinsV5.v_one_eq_one": "Eq (RobbinsV5.v 1) 1"
+    },
+    "verify_axiom_queries_count": 35,
+    "trusted_definition_surface": [
+      "Robbins.Cert.Grid (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.K (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.cnt (Robbins.Cert.Spec)",
+      "Robbins.Cert.Grid.gpt (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.m (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.mk (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.n (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.start (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.win (Robbins.Cert.Grid)",
+      "Robbins.Cert.Grid.wt (Robbins.Cert.Spec)",
+      "Robbins.Cert.K.bsel (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.hd (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.lapp (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.ldrop (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.lflat (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.lfoldr (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.llast (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.lmap (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.lmapIdx (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.lrevOnto (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.ltake (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.lzipWith (Robbins.Cert.EvalK)",
+      "Robbins.Cert.K.tl (Robbins.Cert.EvalK)",
+      "Robbins.Cert.SO.K.Acc (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Acc.ac (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Acc.lm (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Acc.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Acc.rn (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Acc.rp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.BT (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.BT.lf (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.BT.nd (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.BT.rec (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.ChainSO (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.ChainSO._f (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.ChainSO.match_1 (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.Ctx (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.FT (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.a1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.cells (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.m (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.newp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.r (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Ctx.recs (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.DS (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.DS2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Eback (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.F128 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.M128 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.M48 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.A0 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.A1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.IA (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.a0 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.bet (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.cp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.from' (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.h (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.h2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.hasOwn (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.own (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.pa (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.pb (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.sig (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.sp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PD.ssq (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PN (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PN.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PN.n (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PN.p (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PS (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PS.cp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PS.es (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PS.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PS.own (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.PS.sp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Pre (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Pre.Cpre (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Pre.dls (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Pre.evs (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Pre.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Pre.pd (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Pre.rs (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.a1sq (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.cb (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.e1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.et (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.etm (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.h (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.h2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.pa (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.pb (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.pn (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SC.sqd (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.bs (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.bsl (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.dl (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.em (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.etm (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.ev (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.fg (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.pm (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.pos (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SR.val (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SV (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SV.V (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SV.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.SV.sl (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Tp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Tp.DEm (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Tp.PmF (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Tp.PmW (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Tp.im (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Tp.mk (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Tp.topF (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.Wd (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.accAdd (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.adv (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.bget (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.bget.bget2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.binoms (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.binomsAux (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.binomsAux._f (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.binomsAux.match_1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.bld (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.cell2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.cell2.cell2a (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.cell2.cell2b (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.cell2.cell2z (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkLast (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkRange (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkRange.checkRange1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkRange.checkRange2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkState (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkStep (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkStep.checkStep1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkStep.checkStep2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkVar (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.checkVar.checkVar1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.chord (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.chord.chord1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.chord.chord2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.chord.chord3 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.chord.chordLo (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.chunkCheck (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.decAll (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.decLit (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.depth (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.dot (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.dq (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.evalTop (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.glob (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lall (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lall2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lastOK (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lastPts (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lastPts.lastPts1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lastSg (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lget (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lk0 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lk0.lk1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lkF (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.lkSt (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.mkCtx (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.mkCtx.match_1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.mkPD (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.mkPD.mkPD1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.mkPre (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.mkPre.mkPre1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.mkRec (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.muOK (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.nextE (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.nfg (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.nmin2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.ownLam (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.packF (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.pairUp (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.pass (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.pass.pass1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.passStep3 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.pdCell (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.pdCell.pdCell1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.pdCell.pdCell2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.pdLoop (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.qCont (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.rangeLoop (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.rank (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.rankCs (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.rankCs.rankCs1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.rankCs.rankCs2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.rankCs.rankCs3 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.slopes (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.slopes.slopes2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.stOf (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.states (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tailCells (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tailCells.tailCell (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tailCells.tailCell1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tailCells.tailCell2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tailCells.tailEnd (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tailPart (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tailPart.tailPart1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tcStop (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.topCell (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.topCell.tcCross (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.topCell.tcRest (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.topLoop (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tupG (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tupR (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.tupR.tupR1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.uhOf (Robbins.Cert.SO.EvalKDefs)",
+      "Robbins.Cert.SO.K.variants (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.variants.variants1 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.variants.variants2 (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.K.winAt (Robbins.Cert.SO.EvalK)",
+      "Robbins.Cert.SO.ok (Robbins.Cert.SO.SpecOk)",
+      "Robbins.Cert.Win (Robbins.Cert.Grid)",
+      "Robbins.Cert.Win.cnt (Robbins.Cert.Grid)",
+      "Robbins.Cert.Win.mk (Robbins.Cert.Grid)",
+      "Robbins.Cert.Win.s (Robbins.Cert.Grid)",
+      "Robbins.Cert.ceilLocal (Robbins.Cert.Grid)",
+      "Robbins.Cert.nondec (Robbins.Cert.Grid)",
+      "Robbins.Cert.nondec._f (Robbins.Cert.Grid)",
+      "Robbins.Cert.strictInc (Robbins.Cert.Grid)",
+      "Robbins.Cert.strictInc._f (Robbins.Cert.Grid)",
+      "Robbins.Cert.strictInc.match_1 (Robbins.Cert.Grid)",
+      "Robbins.RelaxedSubSolution (Robbins.Relax.Defs)",
+      "Robbins.RelaxedSubSolution.u (Robbins.Relax.Defs)",
+      "Robbins.Rule (Robbins.Statement)",
+      "Robbins.Rule.expectedRank (Robbins.Statement)",
+      "Robbins.Rule.measurableSet_stopSet (Robbins.Statement)",
+      "Robbins.Rule.mk (Robbins.Statement)",
+      "Robbins.Rule.rank (Robbins.Statement)",
+      "Robbins.Rule.stopSet (Robbins.Statement)",
+      "Robbins.Rule.time (Robbins.Statement)",
+      "Robbins.Rule.time._proof_2 (Robbins.Statement)",
+      "Robbins.history (Robbins.Statement)",
+      "Robbins.law (Robbins.Statement)",
+      "Robbins.v (Robbins.Statement)",
+      "Robbins.v.match_1 (Robbins.Statement)",
+      "RobbinsV5.Cert.N5.Data.T0001 (RobbinsV5.Cert.N5.Data.T0001)",
+      "RobbinsV5.Cert.N5.Data.T0001_0 (RobbinsV5.Cert.N5.Data.T0001)",
+      "RobbinsV5.Cert.N5.Data.T0002 (RobbinsV5.Cert.N5.Data.T0002)",
+      "RobbinsV5.Cert.N5.Data.T0002_0 (RobbinsV5.Cert.N5.Data.T0002)",
+      "RobbinsV5.Cert.N5.Data.T0003 (RobbinsV5.Cert.N5.Data.T0003)",
+      "RobbinsV5.Cert.N5.Data.T0003_0 (RobbinsV5.Cert.N5.Data.T0003)",
+      "RobbinsV5.Cert.N5.Data.T0004 (RobbinsV5.Cert.N5.Data.T0004)",
+      "RobbinsV5.Cert.N5.Data.T0004_0 (RobbinsV5.Cert.N5.Data.T0004)",
+      "RobbinsV5.Cert.N5.Data.T0005 (RobbinsV5.Cert.N5.Data.T0005)",
+      "RobbinsV5.Cert.N5.Data.T0005_0 (RobbinsV5.Cert.N5.Data.T0005)",
+      "RobbinsV5.Cert.N5.grid (RobbinsV5.Cert.N5.Grid)",
+      "RobbinsV5.Rule (RobbinsV5.Defs)",
+      "RobbinsV5.Rule.expectedRank (RobbinsV5.Defs)",
+      "RobbinsV5.Rule.measurableSet_stopSet (RobbinsV5.Defs)",
+      "RobbinsV5.Rule.mk (RobbinsV5.Defs)",
+      "RobbinsV5.Rule.rank (RobbinsV5.Defs)",
+      "RobbinsV5.Rule.stopSet (RobbinsV5.Defs)",
+      "RobbinsV5.Rule.time (RobbinsV5.Defs)",
+      "RobbinsV5.Rule.time._proof_1 (RobbinsV5.Defs)",
+      "RobbinsV5.history (RobbinsV5.Defs)",
+      "RobbinsV5.law (RobbinsV5.Defs)",
+      "RobbinsV5.ruleEquiv (RobbinsV5.Bridge)",
+      "RobbinsV5.ruleEquiv._proof_1 (RobbinsV5.Bridge)",
+      "RobbinsV5.ruleEquiv._proof_2 (RobbinsV5.Bridge)",
+      "RobbinsV5.ruleEquiv._proof_3 (RobbinsV5.Bridge)",
+      "RobbinsV5.ruleEquiv._proof_4 (RobbinsV5.Bridge)",
+      "RobbinsV5.v (RobbinsV5.Defs)",
+      "RobbinsV5.v.match_1 (RobbinsV5.Defs)"
+    ],
+    "custom_definition_count": 275,
+    "spec_comparator_checked": 15,
+    "spec_comparator_theorems_checked": 5,
+    "spec_comparator_definitions_checked": 10,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "RobbinsV5.v_one_eq_one": "RobbinsV5.v 1 = 1",
+      "RobbinsV5.v5_lower_certified": "106240375709 / 2 ^ 36 ≤ RobbinsV5.v 5",
+      "RobbinsV5.v5_lower_three_halves": "3 / 2 ≤ RobbinsV5.v 5",
+      "RobbinsV5.v_ge_five_lower": "∀ (n : ℕ), 5 ≤ n → 106240375709 / 2 ^ 36 ≤ RobbinsV5.v n",
+      "RobbinsV5.v_ge_five_three_halves": "∀ (n : ℕ), 5 ≤ n → 3 / 2 ≤ RobbinsV5.v n"
+    },
+    "statement_sha256": {
+      "RobbinsV5.v_one_eq_one": "47bccad93a58d8b5ec0e50dfd551432d7b1147337dbd3e01f8e40206210b2727",
+      "RobbinsV5.v5_lower_certified": "4f59c5215e68462590201d4512ba6ebb592d139f8b9517cf5db80e0ae87dcf11",
+      "RobbinsV5.v5_lower_three_halves": "258f81e95ea8ad468d960d511c6bb54af1c644f960431a87086af5090b687537",
+      "RobbinsV5.v_ge_five_lower": "fc692cfaa78fe997ebbd0d68797d0d6127a2d3036ae814988402dd42fd30cfdf",
+      "RobbinsV5.v_ge_five_three_halves": "115aaf241ef42e4fcefcc06f2c717e6320c32d5f2a4f689890155108d10f49c9"
+    },
+    "binders": {
+      "RobbinsV5.v_one_eq_one": 0,
+      "RobbinsV5.v5_lower_certified": 0,
+      "RobbinsV5.v5_lower_three_halves": 0,
+      "RobbinsV5.v_ge_five_lower": 2,
+      "RobbinsV5.v_ge_five_three_halves": 2
+    },
+    "witness_coverage": {
+      "RobbinsV5.v_one_eq_one": "inapplicable",
+      "RobbinsV5.v5_lower_certified": "inapplicable",
+      "RobbinsV5.v5_lower_three_halves": "inapplicable",
+      "RobbinsV5.v_ge_five_lower": "required",
+      "RobbinsV5.v_ge_five_three_halves": "required"
+    },
+    "nonvacuity": {
+      "RobbinsV5.v_one_eq_one": "True",
+      "RobbinsV5.v5_lower_certified": "True",
+      "RobbinsV5.v5_lower_three_halves": "True",
+      "RobbinsV5.v_ge_five_lower": "∃ (n : ℕ) (_ : 5 ≤ n), True",
+      "RobbinsV5.v_ge_five_three_halves": "∃ (n : ℕ) (_ : 5 ≤ n), True"
+    },
+    "witnesses": {
+      "RobbinsV5.v5_lower_certified": [],
+      "RobbinsV5.v5_lower_three_halves": [],
+      "RobbinsV5.v_ge_five_lower": [
+        "RobbinsV5.v_ge_five_lower_nonvacuous",
+        "RobbinsV5.v_ge_five_three_halves_nonvacuous"
+      ],
+      "RobbinsV5.v_ge_five_three_halves": [
+        "RobbinsV5.v_ge_five_lower_nonvacuous",
+        "RobbinsV5.v_ge_five_three_halves_nonvacuous"
+      ],
+      "RobbinsV5.v_one_eq_one": []
+    },
+    "surface": [
+      "RobbinsV5.v",
+      "RobbinsV5.Rule.expectedRank",
+      "RobbinsV5.Rule.rank",
+      "RobbinsV5.Rule.time",
+      "RobbinsV5.history",
+      "RobbinsV5.Rule",
+      "RobbinsV5.Rule.mk",
+      "RobbinsV5.law"
+    ],
+    "domain_model_surface": [
+      "RobbinsV5.v",
+      "RobbinsV5.Rule.expectedRank",
+      "RobbinsV5.Rule.rank",
+      "RobbinsV5.Rule.time",
+      "RobbinsV5.history",
+      "RobbinsV5.Rule",
+      "RobbinsV5.law"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "RobbinsV5.Rule.expectedRank",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "RobbinsV5.v",
+        "details": [
+          "iInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RobbinsV5.v5_lower_certified",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RobbinsV5.v5_lower_three_halves",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RobbinsV5.v_ge_five_lower",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RobbinsV5.v_ge_five_three_halves",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RobbinsV5.Rule.rank",
+          "RobbinsV5.rStop0"
+        ],
+        "name": "RobbinsV5.sanity_rule_rank_pos",
+        "statement": "(RobbinsV5.rStop0.rank fun (j : Fin 2) => ↑↑j) = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RobbinsV5.v_ge_five_three_halves_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 5 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RobbinsV5.Rule",
+          "RobbinsV5.rStop0",
+          "RobbinsV5.rNever"
+        ],
+        "name": "RobbinsV5.sanity_rule_neg",
+        "statement": "RobbinsV5.rStop0 ≠ RobbinsV5.rNever"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RobbinsV5.Rule.time",
+          "RobbinsV5.rStop0"
+        ],
+        "name": "RobbinsV5.sanity_rule_time_pos",
+        "statement": "(RobbinsV5.rStop0.time fun (j : Fin 2) => ↑↑j) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RobbinsV5.law"
+        ],
+        "name": "RobbinsV5.sanity_law_neg",
+        "statement": "(RobbinsV5.law 1) ∅ ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RobbinsV5.law"
+        ],
+        "name": "RobbinsV5.sanity_law_pos",
+        "statement": "(RobbinsV5.law 1) Set.univ = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RobbinsV5.history"
+        ],
+        "name": "RobbinsV5.sanity_history_neg",
+        "statement": "RobbinsV5.history (fun (j : Fin 2) => ↑↑j) 0 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RobbinsV5.Rule.expectedRank",
+          "RobbinsV5.rOne"
+        ],
+        "name": "RobbinsV5.sanity_rule_expectedRank_neg",
+        "statement": "RobbinsV5.rOne.expectedRank ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RobbinsV5.Rule.stopSet",
+          "RobbinsV5.Rule.mk"
+        ],
+        "name": "RobbinsV5.sanity_rule_pos",
+        "statement": "{ stopSet := fun (x : Fin 2) => Set.univ, measurableSet_stopSet := ⋯ }.stopSet 0 = Set.univ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RobbinsV5.history"
+        ],
+        "name": "RobbinsV5.sanity_history_pos",
+        "statement": "RobbinsV5.history (fun (j : Fin 2) => ↑↑j) 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RobbinsV5.Rule.rank",
+          "RobbinsV5.rStop0"
+        ],
+        "name": "RobbinsV5.sanity_rule_rank_neg",
+        "statement": "(RobbinsV5.rStop0.rank fun (j : Fin 2) => ↑↑j) ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RobbinsV5.v"
+        ],
+        "name": "RobbinsV5.sanity_v_neg",
+        "statement": "RobbinsV5.v 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RobbinsV5.Rule.time",
+          "RobbinsV5.rStop0"
+        ],
+        "name": "RobbinsV5.sanity_rule_time_neg",
+        "statement": "(RobbinsV5.rStop0.time fun (j : Fin 2) => ↑↑j) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RobbinsV5.v"
+        ],
+        "name": "RobbinsV5.sanity_v_pos",
+        "statement": "RobbinsV5.v 0 = 0 ∧ RobbinsV5.v 1 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RobbinsV5.v_ge_five_lower_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 5 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RobbinsV5.Rule.expectedRank",
+          "RobbinsV5.rOne"
+        ],
+        "name": "RobbinsV5.sanity_rule_expectedRank_pos",
+        "statement": "RobbinsV5.rOne.expectedRank = 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "RobbinsV5.sanity_history_pos",
+        "RobbinsV5.sanity_law_pos",
+        "RobbinsV5.sanity_rule_expectedRank_pos",
+        "RobbinsV5.sanity_rule_pos",
+        "RobbinsV5.sanity_rule_rank_pos",
+        "RobbinsV5.sanity_rule_time_pos",
+        "RobbinsV5.sanity_v_pos"
+      ],
+      "negative": [
+        "RobbinsV5.sanity_history_neg",
+        "RobbinsV5.sanity_law_neg",
+        "RobbinsV5.sanity_rule_expectedRank_neg",
+        "RobbinsV5.sanity_rule_neg",
+        "RobbinsV5.sanity_rule_rank_neg",
+        "RobbinsV5.sanity_rule_time_neg",
+        "RobbinsV5.sanity_v_neg"
+      ]
+    }
+  }
+}

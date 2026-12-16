@@ -1,0 +1,319 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Kernel-Checked Lower Bound for Robbins' Problem at Five Observations"
+  description: >-
+    Lean 4 + Mathlib formalization establishing two main results on Robbins'
+    full-information optimal-stopping problem of minimizing expected rank over
+    independent Uniform[0, 1] observations: the certified rational lower bound
+    106240375709 / 2^36 <= V(5), where 106240375709 / 2^36 > 1.54600094, and its monotone
+    extension 106240375709 / 2^36 <= V(n) for every n >= 5. Builds a
+    self-contained pure-term specification RobbinsV5.v (bridged to Robbins.v
+    from the Apache 2.0 library mt0-svg/robbins-problem) and certifies a finite
+    n = 5, m = 4 second-order value-and-slope relaxation certificate (4,352
+    states across 5 tables) in the Lean 4 kernel via decide +kernel and
+    Robbins.Cert.SO.K.le_v_of_chainSO. The kernel certifies the rational
+    lower bound; numerically it lies above the published value V(4) ~
+    1.493298 and below the value W_5^(3) ~ 1.5509 that Bruss and Ferguson
+    (1993) report, without an error bound, for a truncated-loss quantity
+    satisfying W_5^(3) <= V(5). Also records the arithmetic corollaries
+    3/2 <= V(5) and 3/2 <= V(n) (n >= 5) and base calibration V(1) = 1 (5 of 5
+    compared theorems, 0 sorry in the proved RobbinsV5 library, 0 native_decide,
+    standard axioms only).
+    https://mathdiscoveries.org/results/robbins-five-number-constant
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60G40", "62L15"]
+
+sources:
+  - title: "A kernel-checked lower bound for Robbins' problem at five observations"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/robbins-five-number-constant"
+    type: paper
+    location: "https://mathdiscoveries.org/results/robbins-five-number-constant"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion preprint and archive presenting the n = 5, m = 4 relaxation
+      certificate and pure-kernel Lean 4 formalization establishing 2 of 2 main
+      results (106240375709 / 2^36 <= V(5) and monotone extension to all
+      n >= 5) plus 2 arithmetic corollaries (3/2 <= V(5), 3/2 <= V(n)) and the
+      base calibration V(1) = 1 (5 of 5 compared theorems). Generated and
+      checked by AI systems. No human mathematician has yet refereed the proof.
+  - title: "The value of Robbins' problem is larger than 2"
+    authors:
+      - "mt0-svg"
+    id: "doi:10.5281/zenodo.23124501"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.23124501"
+    relationship: other
+    author_endorsement: n/a
+    note: >-
+      Vendored Apache 2.0 dependency modules under `Robbins/` (ported to Lean
+      4.35 `module` syntax from commit
+      01b5ac243000d1ba4a772628383f1d1ec03839b1, tag v1.1.0, version DOI
+      10.5281/zenodo.24184136) providing Robbins/Statement.lean,
+      Robbins.v_monotone, and the Robbins.Cert.SO second-order relaxation
+      soundness framework (Robbins.Cert.SO.K.le_v_of_chainSO resting on
+      Robbins.Cert.SO.le_v_of_tables). Full paper and Lean sources read.
+  - title: "Remarks on the secretary problem"
+    authors:
+      - "Herbert Robbins"
+    id: "doi:10.1080/01966324.1991.10737295"
+    type: paper
+    location: "https://doi.org/10.1080/01966324.1991.10737295"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Amer. J. Math. Management Sci. 11(1-2) (1991), 25-37. Origin of Robbins'
+      full-information expected-rank problem. Crossref metadata verified;
+      paywalled publisher full text not read.
+  - title: "Minimizing the expected rank with full information"
+    authors:
+      - "F. Thomas Bruss"
+      - "Thomas S. Ferguson"
+    id: "doi:10.2307/3214770"
+    type: paper
+    location: "https://doi.org/10.2307/3214770"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      J. Appl. Probab. 30(3) (1993), 616-626. Full text of author's copy read
+      (Sections 1-4, Tables 1-3): monotonicity V(n) <= V(n+1), reported
+      memoryless value v_ml(5) ~ 1.586131 (six digits as printed), truncated-loss
+      lower bounds W_5^(1), W_5^(2), W_5^(3) <= V(5) with floating-point values
+      1.3803, 1.4991, 1.5509 reported without an error bound, and floating-point
+      estimate V_5 = W_5^(4) ~ 1.5710.
+  - title: "The secretary problem: minimizing the expected rank with I.I.D. random variables"
+    authors:
+      - "David Assaf"
+      - "Ester Samuel-Cahn"
+    id: "doi:10.2307/1428183"
+    type: paper
+    location: "https://doi.org/10.2307/1428183"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Advances in Applied Probability 28(3) (1996), 828-852. Crossref
+      metadata verified; paywalled publisher full text not read; V(3) closed
+      form verified via Dendievel-Swan (2016) and independently re-derived in
+      the companion archive at
+      https://mathdiscoveries.org/results/robbins-five-number-constant
+  - title: "Half-prophets and Robbins' problem of minimizing the expected rank"
+    authors:
+      - "F. Thomas Bruss"
+      - "Thomas S. Ferguson"
+    id: "doi:10.1007/978-1-4612-0749-8_1"
+    type: paper
+    location: "https://doi.org/10.1007/978-1-4612-0749-8_1"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      In Athens Conference on Applied Probability and Time Series Analysis,
+      Vol. I, Lecture Notes in Statist. 114, Springer (1996), 1-17. Full text
+      of author's copy read (Sections 1-5, Lemma 3.2, Lemma 4.1, Theorem 5.2,
+      Tables 1a-1b): stepwise monotonicity, full history-dependence, and
+      half-prophet structural analysis.
+  - title: "What is known about Robbins' problem?"
+    authors:
+      - "F. Thomas Bruss"
+    id: "doi:10.1239/jap/1110381374"
+    type: paper
+    location: "https://doi.org/10.1239/jap/1110381374"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      J. Appl. Probab. 42(1) (2005), 108-120. Standard survey of Robbins'
+      problem and its open questions. Crossref metadata and zbMATH review
+      verified; paywalled publisher full text not read.
+  - title: "A continuous-time approach to Robbins' problem of minimizing the expected rank"
+    authors:
+      - "F. Thomas Bruss"
+      - "Yvik C. Swan"
+    id: "doi:10.1239/jap/1238592113"
+    type: paper
+    location: "https://doi.org/10.1239/jap/1238592113"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      J. Appl. Probab. 46(1) (2009), 1-18. Continuous-time Poisson embedding
+      context for the limit V. Crossref metadata verified; paywalled full text
+      not read.
+  - title: "Moments of random sums and Robbins' problem of optimal stopping"
+    authors:
+      - "Alexander Gnedin"
+      - "Alexander Iksanov"
+    id: "doi:10.1239/jap/1324046028"
+    type: paper
+    location: "https://doi.org/10.1239/jap/1324046028"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      J. Appl. Probab. 48(4) (2011), 1197-1199. Asymptotic context in the
+      Poisson embedding. Crossref metadata verified; paywalled full text not
+      read.
+  - title: "One step further: an explicit solution to Robbins' problem when n = 4"
+    authors:
+      - "Rémi Dendievel"
+      - "Yvik Swan"
+    id: "doi:10.14708/ma.v44i1.1138"
+    type: paper
+    location: "https://doi.org/10.14708/ma.v44i1.1138"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Math. Appl. 44(1) (2016), 135-148; arXiv:1601.07949. Full text read:
+      explicit solutions for n = 2, 3, 4 and V(4) ~ 1.4932976.
+  - title: "A new strategy for Robbins' problem of optimal stopping"
+    authors:
+      - "Martin Meier"
+      - "Leopold Sögner"
+    id: "doi:10.1017/jpr.2016.103"
+    type: paper
+    location: "https://doi.org/10.1017/jpr.2016.103"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      J. Appl. Probab. 54(1) (2017), 331-336. Improved asymptotic threshold
+      strategy context. Crossref metadata verified; paywalled full text not
+      read.
+  - title: "Algorithms for Robbins' problem using Markov decision processes"
+    authors:
+      - "Léonard Brice"
+      - "F. Thomas Bruss"
+      - "Anirban Majumdar"
+      - "Jean-François Raskin"
+    id: "https://arxiv.org/abs/2608.27419"
+    type: paper
+    location: "https://arxiv.org/abs/2608.27419"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      arXiv:2608.27419 (2026). Abstract, Section 1 (including item (iv) eq. (5)
+      on truncated-loss lower bounds), and Table 1 (floating-point MDP upper
+      bound 1.57128 for V(5)) read.
+  - title: "On optimal stopping problems with full information and rank-dependent reward"
+    authors:
+      - "Alexander Goldenshluger"
+      - "Yaakov Malinovsky"
+    id: "https://arxiv.org/abs/2610.33701"
+    type: paper
+    location: "https://arxiv.org/abs/2610.33701"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      arXiv:2610.33701 (2026). Abstract, Sections 1-3, and Table 2 (grid
+      approximation 1.5707 at K = 600 for V(5)) read.
+  - title: "New bounds for Robbins' problem via exact policy improvement and martingale duality"
+    authors:
+      - "Cristiano Mazzella"
+    id: "doi:10.5281/zenodo.23899928"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.23899928"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Zenodo preprint (v2, 2026). Abstract, record metadata, and Table 3
+      (Monte Carlo dual bracket [1.57056 +/- 0.00002, 1.57117 +/- 0.00011] for
+      V(5)) read.
+
+related_formalizations:
+  - id: "https://github.com/mt0-svg/robbins-problem"
+    relationship: builds-on
+    note: "Builds on the Apache 2.0 Lean 4 formalization mt0-svg/robbins-problem (commit 01b5ac243000d1ba4a772628383f1d1ec03839b1, tag v1.1.0, Zenodo 10.5281/zenodo.23124501), which proved V(n) > 2.0038 for n >= 300, by vendoring and porting its minimal reachable monotonicity and second-order soundness modules to Lean 4.35 module syntax under Robbins/, providing a standalone pure-term Challenge.lean specification (RobbinsV5.v bridged to Robbins.v), and certifying an original n = 5, m = 4 relaxation table certificate establishing 106240375709 / 2^36 <= V(5) and 106240375709 / 2^36 <= V(n) for all n >= 5 via Robbins.Cert.SO.K.le_v_of_chainSO."
+
+status:
+  scope: >-
+    Proved in Lean 4 + Mathlib (v4.35.0) with standard axioms only (zero sorry
+    in Solution.lean and the RobbinsV5 library, zero native_decide). Coverage:
+    2 of 2 main results and 5 of 5 compared theorems in Challenge.lean are
+    proved in Solution.lean and backed by RobbinsV5/*.lean, with an axiom
+    audit of the 35 declarations explicitly listed in RobbinsV5/Verify.lean.
+    Open mathematical
+    boundaries (no upper bound or exact value for V(5), and numerical position
+    below the reported W_5^(3) ~ 1.5509) are documented in
+    RobbinsV5/BARRIERS.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local and cloud Lean 4 kernel checking (lake build, RobbinsV5/Verify.lean), with independent Palomar Comparator verification running after submission; the AI models used are listed above, and raw prompt/session transcripts are unrecorded in this public archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out certificate generation, Lean 4 formalization, and statement-fidelity checks, while mechanical proof checking was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled certificate generation, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and RobbinsV5/Verify.lean axiom checks) performed mechanical proof checking and independent Palomar Comparator verification runs after submission. The AI models used are listed under automation.methods; raw prompt/session logs are unrecorded in this public archive. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 5 compared theorems. This package proves lower bounds on V(n) for n >= 5 (plus V(1) = 1) only; upper bounds and exact values for V(5) lie outside scope (see RobbinsV5/BARRIERS.md)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 5 compared theorem specifications in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) proved in
+    Solution.lean and the 35 audited RobbinsV5 library and certificate
+    declarations listed in RobbinsV5/Verify.lean (zero sorry in Solution.lean
+    and the audited library, zero native_decide, standard axioms only);
+    comparator.json restricts all 5 compared theorems to the standard axioms,
+    and Palomar submission and Comparator verification of Solution.lean against
+    Challenge.lean are pending. An automated statement-fidelity assessment
+    mapped the 5 formal Lean theorem statements and trusted definitions against
+    their informal mathematical statements; the pinned RobbinsV5/fidelity.json
+    records the claim-mapping ledger and hypothesis-satisfiability witness
+    references. RobbinsV5/Sanity.lean records 2
+    binder-satisfiability witnesses and 14 elementary affirmative/negative
+    sanity checks on the 7 specification definitions. No human mathematician
+    has yet refereed the proof.
+
+alignment:
+  namespace: "RobbinsV5"
+  theorems:
+    - name: "v_one_eq_one"
+      informal: "Base calibration (Proposition 5): for n = 1 uniform observation on [0, 1], V(1) = 1."
+    - name: "v5_lower_certified"
+      informal: "Main result (Theorem 1): certified rational lower bound 106240375709 / 2^36 <= V(5) (where 106240375709 / 2^36 > 1.54600094) from the kernel-checked n = 5, m = 4 relaxation certificate."
+    - name: "v5_lower_three_halves"
+      informal: "Arithmetic corollary (Corollary 3): 3/2 <= V(5), following from 3/2 < 106240375709 / 2^36."
+    - name: "v_ge_five_lower"
+      informal: "Main result (Corollary 2): monotone extension 106240375709 / 2^36 <= V(n) for every integer n >= 5."
+    - name: "v_ge_five_three_halves"
+      informal: "Arithmetic corollary (Corollary 4): 3/2 <= V(n) for every integer n >= 5."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib (v4.35.0), and vendored minimal Apache 2.0 modules
+  from mt0-svg/robbins-problem (commit 01b5ac243000d1ba4a772628383f1d1ec03839b1,
+  tag v1.1.0, Zenodo 10.5281/zenodo.23124501) providing Robbins/Statement.lean,
+  Robbins.v_monotone, and the Robbins.Cert.SO soundness framework
+  (Robbins.Cert.SO.K.le_v_of_chainSO resting on Robbins.Cert.SO.le_v_of_tables).
+  Literature referenced for mathematical context (see
+  https://mathdiscoveries.org/results/robbins-five-number-constant):
+  H. Robbins (1991, doi:10.1080/01966324.1991.10737295), F. T. Bruss and
+  T. S. Ferguson (1993, doi:10.2307/3214770), D. Assaf and E. Samuel-Cahn
+  (1996, doi:10.2307/1428183), F. T. Bruss and T. S. Ferguson (1996,
+  doi:10.1007/978-1-4612-0749-8_1), F. T. Bruss (2005,
+  doi:10.1239/jap/1110381374), F. T. Bruss and Y. C. Swan (2009,
+  doi:10.1239/jap/1238592113), A. Gnedin and A. Iksanov (2011,
+  doi:10.1239/jap/1324046028), R. Dendievel and Y. Swan (2016,
+  doi:10.14708/ma.v44i1.1138, arXiv:1601.07949), M. Meier and L. Sögner (2017,
+  doi:10.1017/jpr.2016.103), L. Brice, F. T. Bruss, A. Majumdar, and
+  J.-F. Raskin (2026, arXiv:2608.27419), A. Goldenshluger and Y. Malinovsky
+  (2026, arXiv:2610.33701), and C. Mazzella (2026,
+  doi:10.5281/zenodo.23899928).

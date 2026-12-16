@@ -1,0 +1,169 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "stopSet",
+              "type": "(t : Fin n) → Set (Fin (↑t + 1) → ℝ)",
+              "type_typed": "(t : Fin n) → Set (Fin ((↑t : ℕ) + 1) → ℝ)"
+            },
+            {
+              "binder": "explicit",
+              "name": "measurableSet_stopSet",
+              "type": "∀ (t : Fin n), MeasurableSet (stopSet t)"
+            }
+          ],
+          "name": "RobbinsV5.Rule.mk",
+          "type": "{n : ℕ} →\n  (stopSet : (t : Fin n) → Set (Fin (↑t + 1) → ℝ)) → (∀ (t : Fin n), MeasurableSet (stopSet t)) → RobbinsV5.Rule n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "stopSet",
+          "projection": "RobbinsV5.Rule.stopSet",
+          "type": "(t : Fin n) → Set (Fin (↑t + 1) → ℝ)",
+          "type_typed": "(t : Fin n) → Set (Fin ((↑t : ℕ) + 1) → ℝ)"
+        },
+        {
+          "binder": "explicit",
+          "name": "measurableSet_stopSet",
+          "projection": "RobbinsV5.Rule.measurableSet_stopSet",
+          "type": "∀ (t : Fin n), MeasurableSet (stopSet t)"
+        }
+      ],
+      "kind": "structure",
+      "name": "RobbinsV5.Rule",
+      "type": "ℕ → Type"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "RobbinsV5.Rule.expectedRank",
+      "type": "{n : ℕ} → RobbinsV5.Rule (n + 1) → ℝ",
+      "value": "fun {n : ℕ} (r : RobbinsV5.Rule (n + 1)) => ∫ (x : Fin (n + 1) → ℝ), ↑(r.rank x) ∂RobbinsV5.law (n + 1)",
+      "value_typed": "fun {n : ℕ} (r : RobbinsV5.Rule (n + 1)) => ∫ (x : Fin (n + 1) → ℝ), (↑(r.rank x) : ℝ) ∂RobbinsV5.law (n + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "RobbinsV5.Rule.rank",
+      "type": "{n : ℕ} → RobbinsV5.Rule (n + 1) → (Fin (n + 1) → ℝ) → ℕ",
+      "value": "fun {n : ℕ} (r : RobbinsV5.Rule (n + 1)) (x : Fin (n + 1) → ℝ) => 1 + {j : Fin (n + 1) | x j < x (r.time x)}.card"
+    },
+    {
+      "equations": [
+        {
+          "name": "RobbinsV5.Rule.time.eq_1",
+          "statement": "∀ {n : ℕ} (r : RobbinsV5.Rule (n + 1)) (x : Fin (n + 1) → ℝ), r.time x = {t : Fin (n + 1) | RobbinsV5.history x t ∈ r.stopSet t ∨ t = Fin.last n}.min' ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RobbinsV5.Rule.time",
+      "type": "{n : ℕ} → RobbinsV5.Rule (n + 1) → (Fin (n + 1) → ℝ) → Fin (n + 1)",
+      "value": "fun {n : ℕ} (r : RobbinsV5.Rule (n + 1)) (x : Fin (n + 1) → ℝ) =>\n  {t : Fin (n + 1) | RobbinsV5.history x t ∈ r.stopSet t ∨ t = Fin.last n}.min' ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "RobbinsV5.history",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (t : Fin n) → Fin (↑t + 1) → ℝ",
+      "type_typed": "{n : ℕ} → (Fin n → ℝ) → (t : Fin n) → Fin ((↑t : ℕ) + 1) → ℝ",
+      "value": "fun {n : ℕ} (x : Fin n → ℝ) (t : Fin n) (s : Fin (↑t + 1)) => x (Fin.castLE ⋯ s)",
+      "value_typed": "fun {n : ℕ} (x : Fin n → ℝ) (t : Fin n) (s : Fin ((↑t : ℕ) + 1)) => x (Fin.castLE ⋯ s)"
+    },
+    {
+      "kind": "def",
+      "name": "RobbinsV5.law",
+      "type": "(n : ℕ) → MeasureTheory.Measure (Fin n → ℝ)",
+      "value": "fun (n : ℕ) => MeasureTheory.Measure.pi fun (x : Fin n) => MeasureTheory.volume.restrict (Set.Icc 0 1)"
+    },
+    {
+      "kind": "def",
+      "name": "RobbinsV5.v",
+      "type": "ℕ → ℝ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => 0\n  | n.succ => ⨅ (r : RobbinsV5.Rule (n + 1)), r.expectedRank"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "RobbinsV5.Rule.expectedRank",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "RobbinsV5.v",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "RobbinsV5.v5_lower_certified",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RobbinsV5.v5_lower_three_halves",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RobbinsV5.v_ge_five_lower",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RobbinsV5.v_ge_five_three_halves",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "RobbinsV5.v5_lower_certified",
+      "statement": "106240375709 / 2 ^ 36 ≤ RobbinsV5.v 5",
+      "statement_sha256": "4f59c5215e68462590201d4512ba6ebb592d139f8b9517cf5db80e0ae87dcf11"
+    },
+    {
+      "name": "RobbinsV5.v5_lower_three_halves",
+      "statement": "3 / 2 ≤ RobbinsV5.v 5",
+      "statement_sha256": "258f81e95ea8ad468d960d511c6bb54af1c644f960431a87086af5090b687537"
+    },
+    {
+      "name": "RobbinsV5.v_ge_five_lower",
+      "statement": "∀ (n : ℕ), 5 ≤ n → 106240375709 / 2 ^ 36 ≤ RobbinsV5.v n",
+      "statement_sha256": "fc692cfaa78fe997ebbd0d68797d0d6127a2d3036ae814988402dd42fd30cfdf"
+    },
+    {
+      "name": "RobbinsV5.v_ge_five_three_halves",
+      "statement": "∀ (n : ℕ), 5 ≤ n → 3 / 2 ≤ RobbinsV5.v n",
+      "statement_sha256": "115aaf241ef42e4fcefcc06f2c717e6320c32d5f2a4f689890155108d10f49c9"
+    },
+    {
+      "name": "RobbinsV5.v_one_eq_one",
+      "statement": "RobbinsV5.v 1 = 1",
+      "statement_sha256": "47bccad93a58d8b5ec0e50dfd551432d7b1147337dbd3e01f8e40206210b2727"
+    }
+  ]
+}

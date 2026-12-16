@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Certified Lower Bound on Robbins' 5-Number Constant V(5) (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Tyler B.
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: Apache-2.0
+url: "https://mathdiscoveries.org/results/robbins-five-number-constant"
+abstract: >-
+  Lean 4 + Mathlib (v4.35.0) pure-kernel formalization proving 5 compared theorems
+  on Robbins' full-information optimal-stopping problem: V(1) = 1,
+  106240375709 / 2^36 <= V(5) (~ 1.54600094), 3/2 <= V(5), and monotonicity
+  extensions to all n >= 5, building on minimal vendored Apache 2.0 soundness and
+  monotonicity modules from mt0-svg/robbins-problem ported to Lean 4.35 module
+  syntax. Generated and checked by AI systems. No human mathematician has yet
+  refereed the proof.

@@ -1,0 +1,195 @@
+{
+  "schema_version": 2,
+  "target": "RobbinsV5",
+  "spec_module": "Challenge",
+  "spec_sha256": "2410ddc0ed56e8c5a48d2a23753bffe2087388e76c379669a9ee919ef1d8d558",
+  "sources_sha256": "a878ce3dd1b24bae5106262673706f1f357682b0f90247a8fdb466b2806b78a2",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "stat-ml",
+  "open_problems": [],
+  "external_hypotheses": [],
+  "scope": {
+    "claims_total": 5,
+    "claims_exact_in_lean": 5,
+    "summary": "All five claims match the full-information expected-rank problem for independent Uniform[0, 1] observations. The two main results give the lower bound 106240375709 / 2^36 for V(5) and for V(n) at every natural n ≥ 5. The other results give the two 3/2 lower bounds and V(1) = 1. No external hypotheses, upper bound on V(5), exact value of V(5), or limiting value enter the claims."
+  },
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For `n = 1` uniform\n   observation on `[0, 1]`, every stopping rule must select that single observation with\n   rank `1`, so the optimal expected rank satisfies `V(1) = 1`.",
+      "lean_theorem": "RobbinsV5.v_one_eq_one",
+      "lean_statement_sha256": "47bccad93a58d8b5ec0e50dfd551432d7b1147337dbd3e01f8e40206210b2727",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "In\n   Robbins' full-information optimal-stopping problem of minimizing expected rank over\n   `n = 5` independent `Uniform[0, 1]` observations, the optimal expected rank satisfies\n   `106240375709 / 2^36 <= V(5)` (numerically `1.546000941147... <= V(5)`), certified in\n   the Lean 4 kernel from a finite `n = 5, m = 4` second-order relaxation table certificate.",
+      "lean_theorem": "RobbinsV5.v5_lower_certified",
+      "lean_statement_sha256": "4f59c5215e68462590201d4512ba6ebb592d139f8b9517cf5db80e0ae87dcf11",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C03",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For\n   `n = 5` independent `Uniform[0, 1]` observations, the optimal expected rank satisfies\n   `3 / 2 <= V(5)`.",
+      "lean_theorem": "RobbinsV5.v5_lower_three_halves",
+      "lean_statement_sha256": "258f81e95ea8ad468d960d511c6bb54af1c644f960431a87086af5090b687537",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C04",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every\n   natural number `n >= 5`, the optimal expected rank satisfies\n   `106240375709 / 2^36 <= V(n)` (combining the `n = 5` certificate with monotonicity\n   `Robbins.v_monotone` from `mt0-svg/robbins-problem`).",
+      "lean_theorem": "RobbinsV5.v_ge_five_lower",
+      "lean_statement_sha256": "fc692cfaa78fe997ebbd0d68797d0d6127a2d3036ae814988402dd42fd30cfdf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RobbinsV5.v_ge_five_lower_nonvacuous"
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `n >= 5`, the optimal expected rank satisfies\n   `3 / 2 <= V(n)`.",
+      "lean_theorem": "RobbinsV5.v_ge_five_three_halves",
+      "lean_statement_sha256": "115aaf241ef42e4fcefcc06f2c717e6320c32d5f2a4f689890155108d10f49c9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RobbinsV5.v_ge_five_three_halves_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "RobbinsV5.Rule.expectedRank",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "blocking": false,
+      "justification": "Prefix projections are measurable. A first hit is a finite intersection of a qualifying event and earlier failures. On each such piece rank is one plus a sum of measurable strict-comparison indicators. Its real cast lies in [1, n + 1] under a probability law, hence is Bochner integrable."
+    },
+    {
+      "declaration": "RobbinsV5.v",
+      "kind": "junk_value_api",
+      "status": "safe",
+      "blocking": false,
+      "justification": "At positive length N, empty stop sets give an admissible rule and every expectation lies in [1, N]. The real iInf therefore has a nonempty, bounded-below range. The zero branch directly returns zero."
+    },
+    {
+      "declaration": "RobbinsV5.v5_lower_certified",
+      "kind": "division_operator",
+      "status": "safe",
+      "blocking": false,
+      "justification": "HDiv.hDiv is real division. The denominator 2^36 = 68719476736 is positive, so the exact fraction survives at length five."
+    },
+    {
+      "declaration": "RobbinsV5.v5_lower_three_halves",
+      "kind": "division_operator",
+      "status": "safe",
+      "blocking": false,
+      "justification": "HDiv.hDiv at ℝ has positive denominator 2 and gives 1.5 exactly at length five."
+    },
+    {
+      "declaration": "RobbinsV5.v_ge_five_lower",
+      "kind": "division_operator",
+      "status": "safe",
+      "blocking": false,
+      "justification": "For every allowed n, HDiv.hDiv divides in ℝ by the fixed positive 2^36. Neither truncation nor a zero denominator is possible."
+    },
+    {
+      "declaration": "RobbinsV5.v_ge_five_three_halves",
+      "kind": "division_operator",
+      "status": "safe",
+      "blocking": false,
+      "justification": "For all n ≥ 5 the quotient is real division by the constant 2 > 0, hence exactly 1.5."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "RobbinsV5.Rule",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bruss & Ferguson (1993), Minimizing the expected rank with full information, and the informal claim ledger, item 2 — admissible full-information stopping rules",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Every time admits any measurable set of observed prefixes. Conversely each natural-filtration stopping event is a prefix preimage. Fixing an independent random seed yields deterministic sections whose mean cost cannot beat the deterministic infimum. Deterministic rules are available under either convention."
+    },
+    {
+      "decl": "RobbinsV5.Rule.expectedRank",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bruss & Ferguson (1993), Minimizing the expected rank with full information, and the informal claim ledger, item 2 — expected absolute rank",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "The Bochner integral takes Nat.cast of the whole rank into ℝ pointwise against the full joint law. Bounded measurability gives an ordinary finite expectation."
+    },
+    {
+      "decl": "RobbinsV5.Rule.rank",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bruss & Ferguson (1993), Minimizing the expected rank with full information, and the informal claim ledger, item 2 — rank of the selected observation among all observations",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "One plus the number strictly smaller counts every index, including future ones. Ties add zero and occur on a finite union of null diagonals under the continuous product law."
+    },
+    {
+      "decl": "RobbinsV5.Rule.time",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bruss & Ferguson (1993), Minimizing the expected rank with full information, and the informal claim ledger, item 2 — stopping time with compulsory terminal selection",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "The minimum of qualifying indices enforces the first hit. Fin.last n qualifies unconditionally at length n + 1. Later permissions cannot undo a stop."
+    },
+    {
+      "decl": "RobbinsV5.history",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bruss & Ferguson (1993), Minimizing the expected rank with full information, and the informal claim ledger, item 2 — information available when observing coordinate t",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Fin.castLE preserves natural indices 0 through t inclusive. The length is formed in ℕ, so even the final prefix has full length without wraparound."
+    },
+    {
+      "decl": "RobbinsV5.law",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bruss & Ferguson (1993), Minimizing the expected rank with full information, and the informal claim ledger, item 2 — joint law of independent Uniform[0, 1] observations",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "Measure.pi on Fin n → ℝ uses restricted Lebesgue measure of mass one in every coordinate. The complement of the cube has mass zero."
+    },
+    {
+      "decl": "RobbinsV5.v",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bruss & Ferguson (1993), Minimizing the expected rank with full information, and the informal claim ledger, item 2 — optimal expected rank V(n)",
+      "fidelity": "exact",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "notes": "The real infimum ranges over all Rule (n + 1) at each positive length. It requires no optimizer. The convention v 0 = 0 is separate and outside all five claims."
+    }
+  ]
+}

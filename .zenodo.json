@@ -1,0 +1,82 @@
+{
+  "title": "Certified Lower Bound on Robbins' 5-Number Constant V(5) (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Lean 4 + Mathlib (v4.35.0) pure-kernel formalization proving 5 compared theorems on Robbins' full-information optimal-stopping problem (V(1) = 1, 106240375709 / 2^36 <= V(5), 3/2 <= V(5), and monotonicity extensions to all n >= 5; 35 audited declarations in RobbinsV5/Verify.lean, zero sorry in Solution.lean and RobbinsV5, zero native_decide, standard axioms only), vendoring and porting minimal Apache 2.0 soundness and monotonicity modules from mt0-svg/robbins-problem (Zenodo 10.5281/zenodo.23124501) to Lean 4.35 module syntax. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/robbins-five-number-constant",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Robbins problem",
+    "optimal stopping",
+    "expected rank",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/robbins-five-number-constant",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.23124501",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/01966324.1991.10737295",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/3214770",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/1428183",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-1-4612-0749-8_1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/jap/1110381374",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/jap/1238592113",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/jap/1324046028",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.14708/ma.v44i1.1138",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/jpr.2016.103",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.23899928",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

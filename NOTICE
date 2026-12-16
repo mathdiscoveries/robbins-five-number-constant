@@ -1,0 +1,25 @@
+RobbinsV5: A Kernel-Checked Lower Bound for Robbins' Problem at Five Observations
+Copyright (c) 2026 Tyler B. Hughes. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This package vendors and adapts the minimal reachable monotonicity and second-order
+relaxation soundness modules under `Robbins/` from:
+
+  The value of Robbins' problem is larger than 2
+  mt0-svg/robbins-problem (v1.1.0, commit 01b5ac243000d1ba4a772628383f1d1ec03839b1,
+  Zenodo https://doi.org/10.5281/zenodo.23124501)
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Retained upstream NOTICE text from mt0-svg/robbins-problem:
+
+  The value of Robbins' problem is larger than 2
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+  Built on Mathlib, Copyright (c) the respective Mathlib authors, Apache License 2.0. The sources it builds on are
+  listed in README.md, section Built on.
+
+Notice of modifications: Vendored modules under `Robbins/` were ported by Tyler B. Hughes
+to Lean 4.35.0 `module` syntax (`module`, `public import`, `@[expose] public section`) with
+targeted `Mathlib.<Submodule>` imports and split zero-theorem definition headers
+(`Robbins/Cert/SpecArithDefs.lean`, `Robbins/Cert/SO/SpecOk.lean`, `ChainSO` in
+`Robbins/Cert/SO/EvalKDefs.lean`) preserving all original namespaces and mathematical
+definitions and proofs.

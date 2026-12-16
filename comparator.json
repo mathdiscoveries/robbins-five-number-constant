@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RobbinsV5.v_one_eq_one",
+    "RobbinsV5.v5_lower_certified",
+    "RobbinsV5.v5_lower_three_halves",
+    "RobbinsV5.v_ge_five_lower",
+    "RobbinsV5.v_ge_five_three_halves"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

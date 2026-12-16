@@ -1,0 +1,26 @@
+name = "RobbinsV5"
+version = "0.1.0"
+defaultTargets = ["RobbinsV5", "Challenge", "Solution"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Robbins"
+
+[[lean_lib]]
+name = "RobbinsV5"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
