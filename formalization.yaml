@@ -36,9 +36,9 @@ sources:
   - title: "A kernel-checked lower bound for Robbins' problem at five observations"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/robbins-five-number-constant"
+    id: "https://doi.org/10.5281/zenodo.25311929"
     type: paper
-    location: "https://mathdiscoveries.org/results/robbins-five-number-constant"
+    location: "https://doi.org/10.5281/zenodo.25311929"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -48,6 +48,7 @@ sources:
       n >= 5) plus 2 arithmetic corollaries (3/2 <= V(5), 3/2 <= V(n)) and the
       base calibration V(1) = 1 (5 of 5 compared theorems). Generated and
       checked by AI systems. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/robbins-five-number-constant.
   - title: "The value of Robbins' problem is larger than 2"
     authors:
       - "mt0-svg"
