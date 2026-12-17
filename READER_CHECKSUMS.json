@@ -28,16 +28,16 @@
     },
     {
       "path": "RobbinsV5/fidelity.json",
-      "source_sha256": "a223036fa74dde855872605cd0917f4863180ca248ba2548efb2ecfee433739e",
-      "source_lines": 261,
-      "reader_sha256": "2fb0d38f89a6604066c22d149e5daf9ccf7b94992375a416d34275042930ec73",
-      "reader_lines": 195,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "0dd50d3aab33fee4bf4950634975e667657a0c1efb836c4f89c7af66fcceb029",
+      "source_lines": 241,
+      "reader_sha256": "35bf8fcbe29a9e8ac16857baa70c0461c2d97e26573b3b615c73bb72cd47b1e5",
+      "reader_lines": 201,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "RobbinsV5/receipt.json",
-      "source_sha256": "463659c37414dc7d792f63e2d315f38881baa0afd3e6ab59733e319f1bffb05b",
-      "source_lines": 1566,
+      "source_sha256": "d38fed759da68dfec964a4ada4c33b3f7cd33a703f80b550b04096074be3f9a0",
+      "source_lines": 1568,
       "reader_sha256": "98256c857abbc6d4bfca70754ead67c49c0c6108116169e32687866df3de4e9b",
       "reader_lines": 1388,
       "summary": "standalone reader metadata export"
