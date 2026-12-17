@@ -16,3 +16,4 @@ abstract: >-
   monotonicity modules from mt0-svg/robbins-problem ported to Lean 4.35 module
   syntax. Generated and checked by AI systems. No human mathematician has yet
   refereed the proof.
+repository-code: "https://github.com/mathdiscoveries/robbins-five-number-constant"
