@@ -70,6 +70,7 @@ lake build RobbinsV5 Challenge Solution RobbinsV5.Verify RobbinsV5.Sanity
 - R. Dendievel and Y. Swan (2016), *One step further: an explicit solution to Robbins' problem when n = 4*, Mathematica Applicanda 44(1), 135–148, `doi:10.14708/ma.v44i1.1138`, `arXiv:1601.07949`.
 - M. Meier and L. Sögner (2017), *A new strategy for Robbins' problem of optimal stopping*, Journal of Applied Probability 54(1), 331–336, `doi:10.1017/jpr.2016.103`.
 - L. Brice, F. T. Bruss, A. Majumdar, and J.-F. Raskin (2026), *Algorithms for Robbins' problem using Markov decision processes*, `arXiv:2608.27419`.
+- A. Gnedin and M. C. S. Carreira (2026), *Robbins' minimum rank problem*, `arXiv:2612.20230`.
 - A. Goldenshluger and Y. Malinovsky (2026), *On optimal stopping problems with full information and rank-dependent reward*, `arXiv:2610.33701`.
 - C. Mazzella (2026), *New bounds for Robbins' problem via exact policy improvement and martingale duality* (v2), Zenodo `doi:10.5281/zenodo.23899928`.
 - mt0-svg (2026), *The value of Robbins' problem is larger than 2* (v1.1.0), Zenodo `doi:10.5281/zenodo.23124501`.

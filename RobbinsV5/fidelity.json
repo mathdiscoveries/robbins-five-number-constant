@@ -3,7 +3,7 @@
   "target": "RobbinsV5",
   "spec_module": "Challenge",
   "spec_sha256": "f02c8833972d2ad287db81600e11306a10123f76d11c64c5b7c42cb3055a9021",
-  "sources_sha256": "9e38aa8ecc38ab2b5c07f472a166c93ed9fedc72c0013ce7ce550c8646fb3207",
+  "sources_sha256": "135cfe5cf73ad828b33e6b60130614cfee9a73d32d239060e25ce0fe5913eece",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "control-opt",
@@ -197,5 +197,6 @@
       ],
       "notes": "v (n + 1) = iInf over Rule (n + 1) of expectedRank: the optimal value V(n + 1) of Robbins' problem (infimum, attainment not asserted, which matches the claims). The n = 0 convention is stated in the docstring and is never reached by C01-C05."
     }
-  ]
+  ],
+  "shipped_source_files": 26
 }

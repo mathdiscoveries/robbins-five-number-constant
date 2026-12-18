@@ -4,7 +4,7 @@ Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 
-Notice of modifications: Adapted by Tyler B. Hughes from
+Notice of modifications: Adapted by AI systems under Tyler B. Hughes's direction from
 `Robbins/Statement.lean` in `mt0-svg/robbins-problem` (Apache 2.0,
 commit `01b5ac243000d1ba4a772628383f1d1ec03839b1`,
 https://doi.org/10.5281/zenodo.23124501) into pure term mode under

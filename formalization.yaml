@@ -200,6 +200,19 @@ sources:
       arXiv:2608.27419 (2026). Abstract, Section 1 (including item (iv) eq. (5)
       on truncated-loss lower bounds), and Table 1 (floating-point MDP upper
       bound 1.57128 for V(5)) read.
+  - title: "Robbins' minimum rank problem"
+    authors:
+      - "Alexander Gnedin"
+      - "M. C. S. Carreira"
+    id: "https://arxiv.org/abs/2612.20230"
+    type: paper
+    location: "https://arxiv.org/abs/2612.20230"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      arXiv:2612.20230 (2026). Abstract, Table 2 with caption (estimate
+      1.5707 for V(5), extrapolated from admissible-rule grid upper bounds),
+      Section 8, and the reference list read. No lower bound on V(5) appears.
   - title: "On optimal stopping problems with full information and rank-dependent reward"
     authors:
       - "Alexander Goldenshluger"
@@ -314,6 +327,7 @@ acknowledgements: >-
   doi:10.1239/jap/1324046028), R. Dendievel and Y. Swan (2016,
   doi:10.14708/ma.v44i1.1138, arXiv:1601.07949), M. Meier and L. Sögner (2017,
   doi:10.1017/jpr.2016.103), L. Brice, F. T. Bruss, A. Majumdar, and
-  J.-F. Raskin (2026, arXiv:2608.27419), A. Goldenshluger and Y. Malinovsky
+  J.-F. Raskin (2026, arXiv:2608.27419), A. Gnedin and M. C. S. Carreira
+  (2026, arXiv:2612.20230), A. Goldenshluger and Y. Malinovsky
   (2026, arXiv:2610.33701), and C. Mazzella (2026,
   doi:10.5281/zenodo.23899928).

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: mt0-svg, Tyler B. Hughes
 
 Notice of modifications: Vendored and ported to Lean 4.35 module syntax
-(with targeted Mathlib imports) by Tyler B. Hughes from
+(with targeted Mathlib imports) by AI systems under Tyler B. Hughes's direction from
 `mt0-svg/robbins-problem` (Apache 2.0, v1.1.0,
 commit `01b5ac243000d1ba4a772628383f1d1ec03839b1`,
 https://doi.org/10.5281/zenodo.23124501).

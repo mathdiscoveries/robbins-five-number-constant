@@ -17,7 +17,7 @@ Retained upstream NOTICE text from mt0-svg/robbins-problem:
   Built on Mathlib, Copyright (c) the respective Mathlib authors, Apache License 2.0. The sources it builds on are
   listed in README.md, section Built on.
 
-Notice of modifications: Vendored modules under `Robbins/` were ported by Tyler B. Hughes
+Notice of modifications: Vendored modules under `Robbins/` were ported by AI systems under Tyler B. Hughes's direction
 to Lean 4.35.0 `module` syntax (`module`, `public import`, `@[expose] public section`) with
 targeted `Mathlib.<Submodule>` imports and split zero-theorem definition headers
 (`Robbins/Cert/SpecArithDefs.lean`, `Robbins/Cert/SO/SpecOk.lean`, `ChainSO` in
