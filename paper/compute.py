@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Hermetic pure-stdlib zero-float verification for `robbins-five-number-constant`.
+"""Hermetic pure-stdlib checks for `robbins-five-number-constant`.
 
-Checks, using exact `fractions.Fraction` and integer arithmetic only:
+Items 1 to 4 use exact `fractions.Fraction` and integer arithmetic only; item
+5 is a floating-point evaluation without an error bound:
 1. Exact rational comparisons of the Lean 4 bound `L = 106240375709 / 2^36`
    against `3/2`, against the published decimal `V(4) ~ 1.493298`, against the
    decimal `1.5509` that Bruss and Ferguson print for `W_5^(3)`, and its
@@ -12,7 +13,7 @@ Checks, using exact `fractions.Fraction` and integer arithmetic only:
    starts `[0, 0, 1, 3, 6]`, local counts `[11, 11, 10, 8, 5]`, table state
    counts summing to `4352`, packed-literal counts, and initial-state rank
    `1364`). These are grid and count checks only.
-3. Exact small-horizon benchmarks (`V(1) = 1`, `V(2) = 5/4`, and
+3. Exact small-horizon benchmarks (`V(2) = 5/4` and
    `V(3) = 341/144 - 13*sqrt(13)/48` in `Q(sqrt(13))`), exact bisection of the
    `n = 5` half-prophet expectation `E[h(1, 5)]`, and disjointness of prior
    four-digit `V(5)` rounding bands (`1.5707` vs `1.5710`).
@@ -21,6 +22,10 @@ Checks, using exact `fractions.Fraction` and integer arithmetic only:
    `Robbins/Cert/SO/Spec.lean` (mt0svg2026) evaluated on the 12 cells, from
    12 next-step entries transcribed from `T0002`, gives
    `floor(R / (2 D^2)) = 106240375709`.
+5. The lower bound of Theorem 8.12 of Gnedin and Carreira (arXiv:2612.20230)
+   at `n = 5`, by the midpoint rule with 40 points for each past score and
+   closed-form integrals over the current score. The result, about 1.56, is
+   uncertified: neither rounding nor grid error is bounded here.
 
 This script does not read or decode the packed tables, the kernel check
 ranges or any Lean file, and it does not verify the Lean certificate; the
@@ -334,6 +339,115 @@ def verify_small_benchmarks_and_prior_work() -> dict[str, object]:
     return {'half_prophet_n5': '1.1333'}
 
 
+def margin_integrals(points: list[float], slope: float, const: float,
+                     kinks: list[tuple[float, float]], past: list[float],
+                     cut: float) -> float:
+    """Return the gain `Xi` of one step for the rejected scores `past`.
+
+    The margin is `const + slope x + #{p in past: p < x}` minus the sum of
+    `w (1 - x / a)^+` over the pairs `(a, w)` in `kinks`; it is linear between
+    consecutive `points` and scores of `past`. `Xi` is the integral of its
+    positive part over `[0, cut]` plus that of its negative part over
+    `[cut, 1]`.
+    """
+    total = 0.0
+    knots = sorted(points + past)
+    for lo, hi in zip(knots, knots[1:]):
+        if hi <= lo:
+            continue
+        mid = (lo + hi) / 2
+        grad = slope
+        val = const + slope * mid
+        for p in past:
+            if p < mid:
+                val += 1.0
+        for a, w in kinks:
+            if mid < a:
+                val -= w * (1 - mid / a)
+                grad += w / a
+        if mid > cut:
+            val, grad = -val, -grad
+        # Integral of the positive part of a line over [lo, hi].
+        half = abs(grad) * (hi - lo) / 2
+        if val >= half:
+            total += val * (hi - lo)
+        elif val > -half:
+            total += (val + half) ** 2 / (2 * abs(grad))
+    return total
+
+
+def discrete_relaxation(n: int, c: float, lower: list[float],
+                        grid: int) -> tuple[float, float]:
+    """Evaluate `J` and `J - Delta_n(L)` of Theorem 8.12 of Gnedin-Carreira.
+
+    `lower[j]` is a lower bound `L_j <= V(j)`. The reference rule stops at the
+    first `k` with `X_k <= a_k = c / (n - k + c)`, `a_n = 1`. Step `k` is
+    guarded if `X_k <= a_k` and `q_k(X_k) < L_{n-k} + sum_{i <= k}
+    (1 - X_i)^(n-k)`, and `Delta_n(L)` sums the expected gain `Xi_k` over the
+    steps up to the first guarded one. Floating point, no error bound.
+    """
+    a = [0.0] + [c / (n - k + c) for k in range(1, n)] + [1.0]
+
+    def later(k: int) -> tuple[float, list[tuple[float, float]]]:
+        # The rank A_k among the later scores of the later score selected by
+        # the reference rule, and its stopping weights (a_j, w_j).
+        rank, live, kinks = 0.0, 1.0, []
+        for j in range(k + 1, n + 1):
+            w = live * a[j]
+            mean = 1 + (n - j) * a[j] / 2
+            for i in range(k + 1, j):
+                mean += (a[j] - a[i])**2 / (2 * a[j] * (1 - a[i]))
+            rank += w * mean
+            kinks.append((a[j], w))
+            live *= 1 - a[j]
+        return rank, kinks
+
+    mids = [(i + 0.5) / grid for i in range(grid)]
+    steps = [later(k) for k in range(n)]
+    tails = [[sum(w * max(0.0, 1 - x / b) for b, w in kinks) for x in mids]
+             for _, kinks in steps]
+    delta = 0.0
+
+    def visit(past: list[int]) -> None:
+        # `past` holds the grid indices of the scores of the steps before k,
+        # none of them guarded.
+        nonlocal delta
+        k = len(past) + 1
+        rank, kinks = steps[k]
+        const = 1 - rank - sum(tails[k][i] for i in past)
+        delta += margin_integrals([0.0, 1.0] + a[k:n], n - k, const, kinks,
+                                  [mids[i] for i in past],
+                                  a[k]) / grid**(k - 1)
+        if k == n - 1:
+            return
+        gamma = sum((1 - mids[i])**(n - k) for i in past)
+        for i, x in enumerate(mids):
+            # A tie on the grid counts one half.
+            cost = 1 + (n - k) * x + sum(
+                1.0 if j < i else 0.5 * (j == i) for j in past)
+            if x > a[k] or cost >= lower[n - k] + gamma + (1 - x)**(n - k):
+                visit(past + [i])
+
+    visit([])
+    return steps[0][0], steps[0][0] - delta
+
+
+def evaluate_gnedin_carreira() -> dict[str, object]:
+    """Evaluate Theorem 8.12 of Gnedin-Carreira at `n = 5` in floating point.
+
+    `c = 1.9469` is the constant printed there; `lower` holds `V(1)` to `V(4)`
+    rounded down at six decimals.
+    """
+    c = 1.9469
+    lower = [0.0, 1.0, 1.25, 1.391552, 1.493297]
+    # The bound cannot exceed the known values at n = 2, 3, 4.
+    for n in (2, 3, 4):
+        assert discrete_relaxation(n, c, lower, 40)[1] < lower[n] + 0.001
+    _, bound = discrete_relaxation(5, c, lower, 40)
+    assert 1.555 < bound < 1.565
+    return {'gc_thm812_n5': f'{bound:.2f}'}
+
+
 def main() -> int:
     em = Emitter(HERE / 'numbers.json')
 
@@ -364,10 +478,17 @@ def main() -> int:
     em.check(
         'small_benchmarks_and_half_prophet',
         True,
-        'V(2)=5/4, V(3) in Q(sqrt(13)), E[h(1,5)]=1.1333, and 1.5707 vs 1.5710 disjointness verified',
+        'V(2)=5/4, V(3) in Q(sqrt(13)), E[h(1,5)] rounds to 1.1333 at four decimals, and 1.5707 vs 1.5710 disjointness verified',
     )
 
-    for k, v in {**r1, **r2, **r3, **r4}.items():
+    r5 = evaluate_gnedin_carreira()
+    em.check(
+        'gnedin_carreira_theorem_8_12_at_5',
+        F(r5['gc_thm812_n5']) > F(r1['v5_cert_num'], r1['v5_cert_den']),
+        'Theorem 8.12 of arXiv:2612.20230 at n=5, c=1.9469, floating-point midpoint grid with 40 points per past score: about 1.56, above L, no error bound',
+    )
+
+    for k, v in {**r1, **r2, **r3, **r4, **r5}.items():
         em.emit(k, v)
 
     em.save()

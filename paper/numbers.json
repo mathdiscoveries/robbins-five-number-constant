@@ -16,8 +16,13 @@
       "ok": true
     },
     {
-      "detail": "V(2)=5/4, V(3) in Q(sqrt(13)), E[h(1,5)]=1.1333, and 1.5707 vs 1.5710 disjointness verified",
+      "detail": "V(2)=5/4, V(3) in Q(sqrt(13)), E[h(1,5)] rounds to 1.1333 at four decimals, and 1.5707 vs 1.5710 disjointness verified",
       "name": "small_benchmarks_and_half_prophet",
+      "ok": true
+    },
+    {
+      "detail": "Theorem 8.12 of arXiv:2612.20230 at n=5, c=1.9469, floating-point midpoint grid with 40 points per past score: about 1.56, above L, no error bound",
+      "name": "gnedin_carreira_theorem_8_12_at_5",
       "ok": true
     }
   ],
@@ -25,6 +30,15 @@
   "schema": "paper-numbers-v1",
   "tables": {},
   "values": {
+    "gc_thm812_n5": {
+      "auxiliary": false,
+      "key": "gc_thm812_n5",
+      "note": "",
+      "ratio": null,
+      "raw": "1.56",
+      "tex": "1.56",
+      "word": null
+    },
     "grid_gam_0": {
       "auxiliary": false,
       "key": "grid_gam_0",
