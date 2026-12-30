@@ -1,7 +1,7 @@
 {
   "checks": [
     {
-      "detail": "Exact Fraction check: 1.493298 < 3/2 < 106240375709/2^36 < 1.5509",
+      "detail": "Exact fractions satisfy 1.493298 < 3/2 < 106240375709/2^36 < 1.5509",
       "name": "v5_certificate_rational_bounds",
       "ok": true
     },

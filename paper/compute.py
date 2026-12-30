@@ -67,7 +67,7 @@ def trunc_fraction_decimal(x: F, digits: int) -> str:
     return f'{whole}.{frac:0{digits}d}'
 
 
-def verify_certificate_bound() -> dict[str, object]:
+def verify_certificate_bound(em: Emitter) -> dict[str, object]:
     """Verify exact rational comparisons for `106240375709 / 2^36`."""
     num = 106_240_375_709
     den = 1 << 36
@@ -79,9 +79,11 @@ def verify_certificate_bound() -> dict[str, object]:
     # Exact comparison against 3/2, published V(4) ~ 1.493298, and the
     # decimal 1.5509 printed for BF93 W_5^(3).
     assert F(3, 2) == F(three_halves_num, den)
-    assert F(3, 2) < val
-    assert F('1.493298') < val
-    assert val < F('1.5509')
+    em.check(
+        'v5_certificate_rational_bounds',
+        F('1.493298') < F(3, 2) < val < F('1.5509'),
+        f'Exact fractions satisfy 1.493298 < 3/2 < {num}/2^36 < 1.5509',
+    )
 
     dec6 = round_fraction_decimal(val, 6)
     dec8 = trunc_fraction_decimal(val, 8)
@@ -453,12 +455,7 @@ def evaluate_gnedin_carreira() -> dict[str, object]:
 def main() -> int:
     em = Emitter(HERE / 'numbers.json')
 
-    r1 = verify_certificate_bound()
-    em.check(
-        'v5_certificate_rational_bounds',
-        True,
-        'Exact Fraction check: 1.493298 < 3/2 < 106240375709/2^36 < 1.5509',
-    )
+    r1 = verify_certificate_bound(em)
 
     r2 = verify_grid_and_tables()
     em.check(

@@ -14,11 +14,11 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-30-v8 of the paper.
+These files belong to the edition 2026-12-30-v9 of the paper.
 
 ## Checksums
 
 `SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `b0f25198862fed4c080eabfb2308efb4cd2fcf80c5a4562bf3859f03824aece0`; of this copy: `c15d77535df46144c723bb72b630dad1a135d041609a1041797553f3a830317a`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `70e226a47fcb91e311032351b65669fc5995a96d2247eac689974148f15a8dd4`; of this copy: `8d3c1cc6556a709f720bb9014554ac0ad1d94b45a30d2397939c7741af19cfc6`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `bae2c341393768b59474de8e32ac127921b3a5d4421754eb60f7bbde0d880354`; of this copy: `8875621f1dd87a701af23dd56aaf122a2966a10b0d1c9255a41d8c6b1ee31d0f`.
