@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: Apache-2.0
 url: "https://mathdiscoveries.org/results/robbins-five-number-constant"
+repository-code: "https://github.com/mathdiscoveries/robbins-five-number-constant"
 abstract: >-
   Lean 4 + Mathlib (v4.35.0) pure-kernel formalization proving 5 compared theorems
   on Robbins' full-information optimal-stopping problem: V(1) = 1,
@@ -16,4 +17,3 @@ abstract: >-
   monotonicity modules from mt0-svg/robbins-problem ported to Lean 4.35 module
   syntax. Generated and checked by AI systems. No human mathematician has yet
   refereed the proof.
-repository-code: "https://github.com/mathdiscoveries/robbins-five-number-constant"

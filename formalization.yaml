@@ -212,7 +212,10 @@ sources:
     note: >-
       arXiv:2612.20230 (2026). Abstract, Table 2 with caption (estimate
       1.5707 for V(5), extrapolated from admissible-rule grid upper bounds),
-      Section 8, and the reference list read. No lower bound on V(5) appears.
+      Section 2.1, Section 8 with Theorem 8.12 and its proof, and the
+      reference list read. Table 2 gives no numerical lower endpoint for V(5);
+      Section 2.1 and Theorem 8.12 give general lower bounds for finite n, not
+      evaluated there at n = 5.
   - title: "On optimal stopping problems with full information and rank-dependent reward"
     authors:
       - "Alexander Goldenshluger"
@@ -237,6 +240,19 @@ sources:
       Zenodo preprint (v2, 2026). Abstract, record metadata, and Table 3
       (Monte Carlo dual bracket [1.57056 +/- 0.00002, 1.57117 +/- 0.00011] for
       V(5)) read.
+  - title: "Robbins' problem: thresholds, an integral formula and the finite-sample correction"
+    authors:
+      - "sinana"
+    id: "doi:10.5281/zenodo.25266731"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25266731"
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Zenodo preprint (v1.2, 16 December 2026). Record metadata, abstract, and
+      in Section 41 the statement of Theorem 61 (integral formula for V(5))
+      and the printed enclosure of V(5) (p. 479, near 1.570728) read; its
+      proof and program were not checked.
 
 related_formalizations:
   - id: "https://github.com/mt0-svg/robbins-problem"
@@ -329,5 +345,6 @@ acknowledgements: >-
   doi:10.1017/jpr.2016.103), L. Brice, F. T. Bruss, A. Majumdar, and
   J.-F. Raskin (2026, arXiv:2608.27419), A. Gnedin and M. C. S. Carreira
   (2026, arXiv:2612.20230), A. Goldenshluger and Y. Malinovsky
-  (2026, arXiv:2610.33701), and C. Mazzella (2026,
-  doi:10.5281/zenodo.23899928).
+  (2026, arXiv:2610.33701), C. Mazzella (2026,
+  doi:10.5281/zenodo.23899928), and sinana (2026,
+  doi:10.5281/zenodo.25266731).

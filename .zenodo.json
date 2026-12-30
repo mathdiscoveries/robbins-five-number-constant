@@ -82,6 +82,11 @@
       "identifier": "https://doi.org/10.5281/zenodo.23899928",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25266731",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ]
 }

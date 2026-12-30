@@ -73,6 +73,7 @@ lake build RobbinsV5 Challenge Solution RobbinsV5.Verify RobbinsV5.Sanity
 - A. Gnedin and M. C. S. Carreira (2026), *Robbins' minimum rank problem*, `arXiv:2612.20230`.
 - A. Goldenshluger and Y. Malinovsky (2026), *On optimal stopping problems with full information and rank-dependent reward*, `arXiv:2610.33701`.
 - C. Mazzella (2026), *New bounds for Robbins' problem via exact policy improvement and martingale duality* (v2), Zenodo `doi:10.5281/zenodo.23899928`.
+- sinana (2026), *Robbins' problem: thresholds, an integral formula and the finite-sample correction* (v1.2), Zenodo `doi:10.5281/zenodo.25266731`.
 - mt0-svg (2026), *The value of Robbins' problem is larger than 2* (v1.1.0), Zenodo `doi:10.5281/zenodo.23124501`.
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
