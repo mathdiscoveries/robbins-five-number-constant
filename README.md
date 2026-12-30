@@ -1,4 +1,4 @@
-# RobbinsV5: A Kernel-Checked Lower Bound for Robbins' Problem at Five Observations
+# Kernel-checked lower bound for Robbins' problem at n = 5
 
 Lean 4 + Mathlib (`v4.35.0`) pure-kernel formalization proving the certified lower bound
 `106240375709 / 2^36 <= V(5)` (approximately `1.54600094`) and its monotone extension

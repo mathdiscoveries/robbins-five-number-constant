@@ -3,18 +3,26 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "efcf404453cbf6c793a10ee4a9290093b2771dd823eb0553c42ee23906eb36df",
+      "source_lines": 87,
+      "reader_sha256": "221d6f0685763a972ba8554cb359dc6ec9a926874dc56785a27d3b75ababe691",
+      "reader_lines": 107,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CITATION.cff",
-      "source_sha256": "c97d71aa0c79c3487cd19c81864a294258a0a4063e632f40b53d52c91cdc7ab4",
+      "source_sha256": "9323359b17f21069492a2e0505a62a98516a031303ff3d3516242b217560de7b",
       "source_lines": 18,
-      "reader_sha256": "1c3e1d9354844e6f3990b8efa8fd750b567bb0373627601b6bd729cc316e223e",
+      "reader_sha256": "301686e57516aa0f7405a0bcd1561e1aa4f9c07f1b48f4fba8509533b104ca68",
       "reader_lines": 19,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "c56bf49c3cc8a7c70e127ed43962c5591e03c5cd611b3ac2efa667b988662d38",
+      "source_sha256": "c1840ca09908929cd85ecd1fb05abd140e4ac1f83bda3527cc9111caf8e4d6f4",
       "source_lines": 77,
-      "reader_sha256": "c9c4bba686d6ba340d1a24ef64257bf640707563ba2208b75b72a452c0b11bfe",
+      "reader_sha256": "80349237fb5bbe967e0ef1d300c6444fa0a3e8b9ce4881b76a57d2280c96b875",
       "reader_lines": 79,
       "summary": "reader checksum note added"
     },
@@ -5048,9 +5056,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "3f01fdec934810997560b2e763d1a50d72eecf637862c6c4d06ffd9700e4b9c9",
+      "source_sha256": "825e2a776b1e072ff7816721f6645aac6c38ea338af3f1abc14fdc8b38c96fa6",
       "source_lines": 349,
-      "reader_sha256": "84e84502a618bd55186018721c2f978ea58a06917f0c21c1389dd9c68bc3f2d4",
+      "reader_sha256": "e12cd53b15317abc119329b13c2c8ac8e65a1912124266bbb65d9a362cda8b9e",
       "reader_lines": 350,
       "summary": "standalone reader metadata export"
     }

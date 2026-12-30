@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A Kernel-Checked Lower Bound for Robbins' Problem at Five Observations"
+  name: "Kernel-checked lower bound for Robbins' problem at n = 5"
   description: >-
     Lean 4 + Mathlib formalization establishing two main results on Robbins'
     full-information optimal-stopping problem of minimizing expected rank over
@@ -33,7 +33,7 @@ classification:
   msc2020: ["60G40", "62L15"]
 
 sources:
-  - title: "A kernel-checked lower bound for Robbins' problem at five observations"
+  - title: "Kernel-checked lower bound for Robbins' problem at n = 5"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25311929"

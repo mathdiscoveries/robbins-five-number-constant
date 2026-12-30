@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "Certified Lower Bound on Robbins' 5-Number Constant V(5) (Lean 4 Formalization)"
+title: "Kernel-checked lower bound for Robbins' problem at n = 5"
 type: software
 authors:
   - family-names: Hughes
