@@ -1,202 +1,185 @@
 {
   "schema_version": 2,
-  "target": "RobbinsV5",
-  "spec_module": "Challenge",
-  "spec_sha256": "f02c8833972d2ad287db81600e11306a10123f76d11c64c5b7c42cb3055a9021",
   "sources_sha256": "135cfe5cf73ad828b33e6b60130614cfee9a73d32d239060e25ce0fe5913eece",
-  "verdict": "PASS",
-  "blocking_reds": 0,
-  "discipline": "control-opt",
-  "open_problems": [],
-  "external_hypotheses": [],
+  "discipline": "stat-ml",
   "scope": {
-    "claims_total": 5,
-    "claims_exact_in_lean": 5,
-    "summary": "5 claims: 5 exact; 7 Challenge definitions: 5 exact, 2 qualified; 6 footgun signoffs: 4 division_operator, 2 junk_value_api; 0 blocking reds."
+    "axiom_reports": 35,
+    "compared_theorems": 5,
+    "supporting": 30,
+    "note": "RobbinsV5/Verify.lean runs #print axioms on 35 declarations: the 5 library theorems that prove the statements compared in Challenge.lean and 30 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The query list is in RobbinsV5/Verify.lean."
   },
   "claims": [
     {
-      "claim_id": "C01",
-      "id": "C01",
+      "id": "C1",
+      "informal_statement": "For `n = 1` uniform\n   observation on `[0, 1]`, every stopping rule must select that single observation with\n   rank `1`, so the optimal expected rank satisfies `V(1) = 1`.",
       "lean_theorem": "RobbinsV5.v_one_eq_one",
       "lean_statement_sha256": "47bccad93a58d8b5ec0e50dfd551432d7b1147337dbd3e01f8e40206210b2727",
-      "informal_statement": "For `n = 1` uniform observation on `[0, 1]`, every stopping rule must select that single observation with rank `1`, so the optimal expected rank satisfies `V(1) = 1`.",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
-      "outside_lean_barrier": null
+      "justification": "RobbinsV5.rule_one_rank proves the pointwise assertion for every rule and every input. The selected index is the unique element of Fin 1, so the strict comparison never succeeds. RobbinsV5.rule_one_expectedRank integrates the constant one, and RobbinsV5.v_one_eq_one takes the infimum over a nonempty family."
     },
     {
-      "claim_id": "C02",
-      "id": "C02",
+      "id": "C2",
+      "informal_statement": "In\n   Robbins' full-information optimal-stopping problem of minimizing expected rank over\n   `n = 5` independent `Uniform[0, 1]` observations, the optimal expected rank satisfies\n   `106240375709 / 2^36 <= V(5)` (numerically `1.546000941147... <= V(5)`), certified in\n   the Lean 4 kernel from a finite `n = 5, m = 4` second-order relaxation table certificate.",
       "lean_theorem": "RobbinsV5.v5_lower_certified",
       "lean_statement_sha256": "4f59c5215e68462590201d4512ba6ebb592d139f8b9517cf5db80e0ae87dcf11",
-      "informal_statement": "In Robbins' full-information optimal-stopping problem of minimizing expected rank over `n = 5` independent `Uniform[0, 1]` observations, the optimal expected rank satisfies `106240375709 / 2^36 <= V(5)`",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
-      "outside_lean_barrier": null
+      "justification": "RobbinsV5.v5_lower_certified gives the exact real inequality with no hypotheses. RobbinsV5.Cert.N5.grid fixes n = 5 and m = 4. RobbinsV5.Cert.N5.le_v uses RobbinsV5.Cert.N5.chain, RobbinsV5.Cert.N5.grid_ok and RobbinsV5.Cert.N5.value to certify the second-order bound. RobbinsV5.v_eq_robbins_v transports it to the full infimum. The numerator divided by 2^36 has the quoted decimal prefix."
     },
     {
-      "claim_id": "C03",
-      "id": "C03",
+      "id": "C3",
+      "informal_statement": "For\n   `n = 5` independent `Uniform[0, 1]` observations, the optimal expected rank satisfies\n   `3 / 2 <= V(5)`.",
       "lean_theorem": "RobbinsV5.v5_lower_three_halves",
       "lean_statement_sha256": "258f81e95ea8ad468d960d511c6bb54af1c644f960431a87086af5090b687537",
-      "informal_statement": "For `n = 5` independent `Uniform[0, 1]` observations, the optimal expected rank satisfies `3 / 2 <= V(5)`.",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
-      "outside_lean_barrier": null
+      "justification": "RobbinsV5.v5_lower_three_halves proves the stated non-strict bound on RobbinsV5.v at five by comparing 3/2 with the exact fraction in RobbinsV5.v5_lower_certified. The observation law and rule space are unchanged."
     },
     {
-      "claim_id": "C04",
-      "id": "C04",
+      "id": "C4",
+      "informal_statement": "For every\n   natural number `n >= 5`, the optimal expected rank satisfies\n   `106240375709 / 2^36 <= V(n)` (combining the `n = 5` certificate with monotonicity\n   `Robbins.v_monotone` from `mt0-svg/robbins-problem`).",
       "lean_theorem": "RobbinsV5.v_ge_five_lower",
       "lean_statement_sha256": "fc692cfaa78fe997ebbd0d68797d0d6127a2d3036ae814988402dd42fd30cfdf",
-      "informal_statement": "For every natural number `n >= 5`, the optimal expected rank satisfies `106240375709 / 2^36 <= V(n)`",
+      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "RobbinsV5.v_ge_five_lower_nonvacuous",
-      "outside_lean_barrier": null
+      "justification": "RobbinsV5.v_ge_five_lower combines RobbinsV5.v5_lower_certified with monotonicity for Robbins.v proved in Robbins/Mono/TheoremC.lean. RobbinsV5.v_eq_robbins_v identifies both endpoint values. The only binders are a natural n and the proof of 5 ≤ n, so the bound includes equality and needs no external premise.",
+      "nonvacuous_witness": "RobbinsV5.v_ge_five_lower_nonvacuous"
     },
     {
-      "claim_id": "C05",
-      "id": "C05",
+      "id": "C5",
+      "informal_statement": "For every natural number `n >= 5`, the optimal expected rank satisfies\n   `3 / 2 <= V(n)`.",
       "lean_theorem": "RobbinsV5.v_ge_five_three_halves",
       "lean_statement_sha256": "115aaf241ef42e4fcefcc06f2c717e6320c32d5f2a4f689890155108d10f49c9",
-      "informal_statement": "For every natural number `n >= 5`, the optimal expected rank satisfies `3 / 2 <= V(n)`.",
+      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "RobbinsV5.v_ge_five_three_halves_nonvacuous",
-      "outside_lean_barrier": null
+      "justification": "RobbinsV5.v_ge_five_three_halves applies the exact real comparison 3/2 ≤ 106240375709 / 2^36 to RobbinsV5.v_ge_five_lower for the same n and proof of 5 ≤ n. This covers every natural number in the stated range.",
+      "nonvacuous_witness": "RobbinsV5.v_ge_five_three_halves_nonvacuous"
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "RobbinsV5.Rule.expectedRank",
       "kind": "junk_value_api",
-      "justification": "MeasureTheory.integral returns 0 for non-integrable integrands. Here the integrand x -> (r.rank x : R) is measurable (Rule.time is a finite first-hit over measurable events {history x t in stopSet t}, history is a tuple of coordinate projections, and each x j < x (time x) is measurable on each piece) and bounded in [1, n + 1] against the probability measure law (n + 1), hence integrable: the integral is the genuine expected rank. Even if junk fired it would return 0, which can only lower v and so makes the compared lower bounds harder, never easier; v_one_eq_one would be false under junk, so it is also not trivialised."
+      "justification": "For RobbinsV5.Rule.expectedRank, each first-hit event is a finite intersection of measurable prefix conditions and their complements, with a forced last time. Thus RobbinsV5.Rule.rank is measurable and bounded between 1 and n + 1. RobbinsV5.law has mass one. The integrability proof in Robbins/Basic/Rank.lean transfers by RobbinsV5.rule_rank_eq and RobbinsV5.law_eq, excluding the nonintegrable default."
     },
     {
       "declaration": "RobbinsV5.v",
       "kind": "junk_value_api",
-      "justification": "Real iInf (sInf) returns 0 on empty or unbounded-below families. Rule (n + 1) is inhabited (instance nonempty_rule, all-empty stop sets) and every expectedRank is an integral of a nonnegative function, hence >= 0, so the family is nonempty and bounded below; iInf is the true infimum. v 0 = 0 is a separate convention branch not reached by any compared statement (n = 1, n = 5, or n >= 5)."
+      "justification": "RobbinsV5.v sets the value at zero directly. At each successor, empty stop sets give a rule, and integrating the pointwise lower bound one gives a lower bound for every expected rank. RobbinsV5.rule_expectedRank_eq transfers that bound from Robbins/Basic/Rank.lean. The real infimum has a nonempty, bounded-below range."
     },
     {
       "declaration": "RobbinsV5.v5_lower_certified",
       "kind": "division_operator",
-      "justification": "Challenge.lean line 105: `(106240375709 : R) / 2 ^ 36`; numerator cast to R so HDiv is real division; divisor 2 ^ 36 = 68719476736 != 0, no division-by-zero junk; exact value 106240375709/68719476736 = 1.546000941147212870419025421142578125 (Fraction/Decimal recomputed)."
+      "justification": "RobbinsV5.v5_lower_certified divides in the reals by 2^36 = 68719476736, a positive denominator equal to the scale Robbins.Cert.SO.K.DS after casting."
     },
     {
       "declaration": "RobbinsV5.v5_lower_three_halves",
       "kind": "division_operator",
-      "justification": "Challenge.lean line 110: `(3 / 2 : R)`; ascription elaborates both literals in R, so the value is 1.5, not Nat floor division 1; divisor 2 != 0."
+      "justification": "RobbinsV5.v5_lower_three_halves uses the real quotient 3/2. Its denominator is two, so the quotient is defined by ordinary field division and equals 1.5."
     },
     {
       "declaration": "RobbinsV5.v_ge_five_lower",
       "kind": "division_operator",
-      "justification": "Challenge.lean line 113: `(106240375709 : R) / 2 ^ 36`, real division by 68719476736 != 0, same constant as v5_lower_certified."
+      "justification": "RobbinsV5.v_ge_five_lower retains the real denominator 2^36 > 0 for every n. Varying the horizon cannot make the denominator zero."
     },
     {
       "declaration": "RobbinsV5.v_ge_five_three_halves",
       "kind": "division_operator",
-      "justification": "Challenge.lean line 116: `(3 / 2 : R)`, real division, value 1.5, divisor 2 != 0."
+      "justification": "RobbinsV5.v_ge_five_three_halves compares a real value with 3 divided by the fixed nonzero real number 2, including at n = 5."
     }
   ],
   "domain_model_checks": [
     {
-      "decl": "RobbinsV5.Rule",
-      "discipline": "control-opt",
-      "canonical_reference": "Robbins' problem (full-information expected-rank minimisation): Bruss and Ferguson, Minimizing the expected rank with full information, J. Appl. Probab. 30 (1993); Assaf and Samuel-Cahn, The secretary problem: minimizing the expected rank with i.i.d. random variables, Adv. Appl. Probab. 28 (1996)",
-      "fidelity": "exact",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "notes": "A non-randomised stopping rule given by measurable stop sets on histories x 0..x t, i.e. a stopping time adapted to the natural filtration (Doob-Dynkin: {tau = t} is the preimage of a Borel set of R^(t+1)). Restriction to non-randomised rules is standard and does not change the optimal value. Stop sets range over all of R^(t+1), not only [0,1]^(t+1); harmless."
-    },
-    {
-      "decl": "RobbinsV5.Rule.expectedRank",
-      "discipline": "control-opt",
-      "canonical_reference": "Robbins' problem (full-information expected-rank minimisation): Bruss and Ferguson, Minimizing the expected rank with full information, J. Appl. Probab. 30 (1993); Assaf and Samuel-Cahn, The secretary problem: minimizing the expected rank with i.i.d. random variables, Adv. Appl. Probab. 28 (1996)",
-      "fidelity": "exact",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "notes": "E[rank] under law (n + 1) as a Bochner integral of the cast rank; integrable (bounded measurable on a probability space); see footgun signoff."
-    },
-    {
-      "decl": "RobbinsV5.Rule.rank",
-      "discipline": "control-opt",
-      "canonical_reference": "Robbins' problem (full-information expected-rank minimisation): Bruss and Ferguson, Minimizing the expected rank with full information, J. Appl. Probab. 30 (1993); Assaf and Samuel-Cahn, The secretary problem: minimizing the expected rank with i.i.d. random variables, Adv. Appl. Probab. 28 (1996)",
-      "fidelity": "exact",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "notes": "Absolute rank among all n + 1 observations (past and future), rank 1 = smallest value, as in Robbins' problem. Strict comparison makes ties contribute 0; ties have law-measure zero under continuous i.i.d. sampling, so the expectation is unaffected."
-    },
-    {
-      "decl": "RobbinsV5.Rule.time",
-      "discipline": "control-opt",
-      "canonical_reference": "Robbins' problem (full-information expected-rank minimisation): Bruss and Ferguson, Minimizing the expected rank with full information, J. Appl. Probab. 30 (1993); Assaf and Samuel-Cahn, The secretary problem: minimizing the expected rank with i.i.d. random variables, Adv. Appl. Probab. 28 (1996)",
-      "fidelity": "exact",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "notes": "First index whose history lies in its stop set, forced stop at the last index Fin.last n: the canonical finite-horizon stopping time with mandatory selection. Calibrated by sanity_rule_time_pos/neg."
-    },
-    {
-      "decl": "RobbinsV5.history",
-      "discipline": "control-opt",
-      "canonical_reference": "Robbins' problem (full-information expected-rank minimisation): Bruss and Ferguson, Minimizing the expected rank with full information, J. Appl. Probab. 30 (1993); Assaf and Samuel-Cahn, The secretary problem: minimizing the expected rank with i.i.d. random variables, Adv. Appl. Probab. 28 (1996)",
-      "fidelity": "exact",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "notes": "Prefix x 0..x t via Fin.castLE (value-preserving inclusion): exactly the information available at time t. Calibrated by sanity_history_pos/neg."
-    },
-    {
-      "decl": "RobbinsV5.law",
-      "discipline": "pure-math",
-      "canonical_reference": "Robbins' problem (full-information expected-rank minimisation): Bruss and Ferguson, Minimizing the expected rank with full information, J. Appl. Probab. 30 (1993); Assaf and Samuel-Cahn, The secretary problem: minimizing the expected rank with i.i.d. random variables, Adv. Appl. Probab. 28 (1996)",
-      "fidelity": "qualified",
-      "restrictions": [
-        "observations are i.i.d. Uniform[0,1] rather than a general continuous distribution"
-      ],
-      "stated_in": [
-        "definition",
-        "theorem"
-      ],
-      "restriction_excerpts": [
-        "The law of `n` values: independent, each uniform on `[0, 1]`."
-      ],
-      "notes": "Product of n copies of Lebesgue measure restricted to [0,1], a probability measure (instance isProbabilityMeasure_law). Robbins' problem is distribution-free over continuous i.i.d. laws (ranks are invariant under the probability-integral transform), so the uniform choice loses no generality; the restriction is stated openly in the definition and in claims C02-C05, hence qualified rather than unstated."
-    },
-    {
       "decl": "RobbinsV5.v",
-      "discipline": "control-opt",
-      "canonical_reference": "Robbins' problem (full-information expected-rank minimisation): Bruss and Ferguson, Minimizing the expected rank with full information, J. Appl. Probab. 30 (1993); Assaf and Samuel-Cahn, The secretary problem: minimizing the expected rank with i.i.d. random variables, Adv. Appl. Probab. 28 (1996)",
-      "fidelity": "qualified",
-      "restrictions": [
-        "v 0 = 0 by convention (no rules to optimise over at n = 0)"
-      ],
+      "discipline": "stat-ml",
+      "canonical_reference": "mt0-svg, The value of Robbins' problem is larger than 2, v1.1.0, Zenodo (2026), doi:10.5281/zenodo.24184136, Robbins/Statement.lean, Robbins.v. See “A lower bound for Robbins' problem at five observations”, § Setting, the infimum defining V(n) and the following convention for V(0).",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "restriction_excerpts": [
-        "`v 0 = 0` by convention."
+      "fidelity": "exact",
+      "notes": "RobbinsV5.v returns zero at zero. At n + 1 it takes the real infimum of RobbinsV5.Rule.expectedRank over all members of RobbinsV5.Rule (n + 1). It does not assert attainment."
+    },
+    {
+      "decl": "RobbinsV5.Rule.expectedRank",
+      "discipline": "stat-ml",
+      "canonical_reference": "mt0-svg, The value of Robbins' problem is larger than 2, v1.1.0, Zenodo (2026), doi:10.5281/zenodo.24184136, Robbins/Statement.lean, Robbins.Rule.expectedRank. See “A lower bound for Robbins' problem at five observations”, § Setting, the expectation inside the displayed formula for V(n).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
       ],
-      "notes": "v (n + 1) = iInf over Rule (n + 1) of expectedRank: the optimal value V(n + 1) of Robbins' problem (infimum, attainment not asserted, which matches the claims). The n = 0 convention is stated in the docstring and is never reached by C01-C05."
+      "fidelity": "exact",
+      "notes": "RobbinsV5.Rule.expectedRank integrates RobbinsV5.Rule.rank, cast from a natural number to a real number, against RobbinsV5.law for n + 1 observations."
+    },
+    {
+      "decl": "RobbinsV5.Rule.rank",
+      "discipline": "stat-ml",
+      "canonical_reference": "mt0-svg, The value of Robbins' problem is larger than 2, v1.1.0, Zenodo (2026), doi:10.5281/zenodo.24184136, Robbins/Statement.lean, Robbins.Rule.rank. See “A lower bound for Robbins' problem at five observations”, § Setting, the displayed formula for Rᵣ(x).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "RobbinsV5.Rule.rank adds one to the number of indices in the entire vector whose values are strictly below the entry at RobbinsV5.Rule.time. Repeated smaller values count separately and ties with the selected value contribute zero."
+    },
+    {
+      "decl": "RobbinsV5.Rule.time",
+      "discipline": "stat-ml",
+      "canonical_reference": "mt0-svg, The value of Robbins' problem is larger than 2, v1.1.0, Zenodo (2026), doi:10.5281/zenodo.24184136, Robbins/Statement.lean, Robbins.Rule.time. See “A lower bound for Robbins' problem at five observations”, § Setting, the first hit and the last-observation fallback defining τᵣ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "RobbinsV5.Rule.time returns the least eligible index in a vector of length n + 1. An index qualifies if RobbinsV5.history belongs to its stop set or if it is the last index."
+    },
+    {
+      "decl": "RobbinsV5.history",
+      "discipline": "stat-ml",
+      "canonical_reference": "mt0-svg, The value of Robbins' problem is larger than 2, v1.1.0, Zenodo (2026), doi:10.5281/zenodo.24184136, Robbins/Statement.lean, Robbins.history. See “A lower bound for Robbins' problem at five observations”, § Setting, the observed tuple through time t.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "RobbinsV5.history takes a real vector and an index t in Fin n. It returns the entries with indices 0 through t in their original order, including the current observation."
+    },
+    {
+      "decl": "RobbinsV5.Rule",
+      "discipline": "stat-ml",
+      "canonical_reference": "mt0-svg, The value of Robbins' problem is larger than 2, v1.1.0, Zenodo (2026), doi:10.5281/zenodo.24184136, Robbins/Statement.lean, Robbins.Rule. See “A lower bound for Robbins' problem at five observations”, § Setting, the family of Borel sets D₁, …, Dₙ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "RobbinsV5.Rule consists of a set of real histories of length t + 1 for each zero-based time t in Fin n and a proof that each set is measurable in the product Borel space."
+    },
+    {
+      "decl": "RobbinsV5.law",
+      "discipline": "stat-ml",
+      "canonical_reference": "mt0-svg, The value of Robbins' problem is larger than 2, v1.1.0, Zenodo (2026), doi:10.5281/zenodo.24184136, Robbins/Statement.lean, Robbins.law. See “A lower bound for Robbins' problem at five observations”, § Setting, the independent uniform observations in the opening sentence.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "RobbinsV5.law assigns to each natural n the product measure on real vectors indexed by Fin n. Each factor is Lebesgue measure restricted to the closed unit interval."
     }
   ],
-  "shipped_source_files": 26
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

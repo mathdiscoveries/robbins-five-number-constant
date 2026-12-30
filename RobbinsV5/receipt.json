@@ -174,7 +174,7 @@
     "Robbins/Cert/SO/SoundGrid.lean": "382418340233de64fbbba7b3ea75df6347ef42885cd1e22426b8f820c1d3b9f0",
     "Robbins/Cert/SO/SoundList.lean": "d103c544d8712942fd8dde507760abf270457428941fce6ea9c86d0733dce4b2",
     "Robbins/Cert/SO/SoundRec.lean": "3e737af9936706f622f38775e204df99ba1caa25d06ed2f7ca4b78a16ca0366c",
-    "Robbins/Cert/SO/Spec.lean": "10b3d3bcee91026b2651b338593b94fbebcd2c786a476a30dfa2a8d07459a7f1",
+    "Robbins/Cert/SO/Spec.lean": "7451c6dce40b53b8737755549ee5afdb236624ae757c6f0a719a782894f0befa",
     "Robbins/Cert/SO/SpecOk.lean": "04384ceb24f56c3d8fe60e2fd11ad035a82999bc3c1dfa881cf4dfbec270c04e",
     "Robbins/Cert/SoundGrid.lean": "98529f122c765ff491d700739c967dae18b1bad687a9d638795b8b8b05b6e9de",
     "Robbins/Cert/SoundState.lean": "3fb9360780ffa2a1dd4a59be9ab670f9e2519bddd420fb3627be98906872d224",
@@ -681,7 +681,12 @@
   "declarations_verified": 35,
   "axioms_stdout_sha256": "a8e6586f8e016e8533ae504631afbafde8476b7931583dfa16f80f75f8a1f52d",
   "kernel_audit": {
+    "custom_definition_count": 275,
     "ok": true,
+    "spec_comparator_checked": 15,
+    "spec_comparator_definitions_checked": 10,
+    "spec_comparator_theorems_checked": 5,
+    "spec_mismatches": [],
     "theorem_types": {
       "RobbinsV5.Cert.N5.C0001": "Eq (Robbins.Cert.SO.K.checkStep RobbinsV5.Cert.N5.grid 1 RobbinsV5.Cert.N5.Data.T0002 RobbinsV5.Cert.N5.Data.T0001)   Bool.true",
       "RobbinsV5.Cert.N5.C0002": "Eq (Robbins.Cert.SO.K.checkStep RobbinsV5.Cert.N5.grid 2 RobbinsV5.Cert.N5.Data.T0003 RobbinsV5.Cert.N5.Data.T0002)   Bool.true",
@@ -719,7 +724,6 @@
       "RobbinsV5.v_ge_five_three_halves": "∀ (n : Nat), instLENat.le 5 n → Real.instLE.le (3 / 2) (RobbinsV5.v n)",
       "RobbinsV5.v_one_eq_one": "Eq (RobbinsV5.v 1) 1"
     },
-    "verify_axiom_queries_count": 35,
     "trusted_definition_surface": [
       "Robbins.Cert.Grid (Robbins.Cert.Grid)",
       "Robbins.Cert.Grid.K (Robbins.Cert.Grid)",
@@ -997,74 +1001,36 @@
       "RobbinsV5.v (RobbinsV5.Defs)",
       "RobbinsV5.v.match_1 (RobbinsV5.Defs)"
     ],
-    "custom_definition_count": 275,
-    "spec_comparator_checked": 15,
-    "spec_comparator_theorems_checked": 5,
-    "spec_comparator_definitions_checked": 10,
-    "spec_mismatches": []
+    "verify_axiom_queries_count": 35
   },
   "kernel_fidelity": {
-    "ok": true,
-    "errors": [],
-    "spec_module": "Challenge",
-    "statements": {
-      "RobbinsV5.v_one_eq_one": "RobbinsV5.v 1 = 1",
-      "RobbinsV5.v5_lower_certified": "106240375709 / 2 ^ 36 ≤ RobbinsV5.v 5",
-      "RobbinsV5.v5_lower_three_halves": "3 / 2 ≤ RobbinsV5.v 5",
-      "RobbinsV5.v_ge_five_lower": "∀ (n : ℕ), 5 ≤ n → 106240375709 / 2 ^ 36 ≤ RobbinsV5.v n",
-      "RobbinsV5.v_ge_five_three_halves": "∀ (n : ℕ), 5 ≤ n → 3 / 2 ≤ RobbinsV5.v n"
-    },
-    "statement_sha256": {
-      "RobbinsV5.v_one_eq_one": "47bccad93a58d8b5ec0e50dfd551432d7b1147337dbd3e01f8e40206210b2727",
-      "RobbinsV5.v5_lower_certified": "4f59c5215e68462590201d4512ba6ebb592d139f8b9517cf5db80e0ae87dcf11",
-      "RobbinsV5.v5_lower_three_halves": "258f81e95ea8ad468d960d511c6bb54af1c644f960431a87086af5090b687537",
-      "RobbinsV5.v_ge_five_lower": "fc692cfaa78fe997ebbd0d68797d0d6127a2d3036ae814988402dd42fd30cfdf",
-      "RobbinsV5.v_ge_five_three_halves": "115aaf241ef42e4fcefcc06f2c717e6320c32d5f2a4f689890155108d10f49c9"
-    },
     "binders": {
-      "RobbinsV5.v_one_eq_one": 0,
       "RobbinsV5.v5_lower_certified": 0,
       "RobbinsV5.v5_lower_three_halves": 0,
       "RobbinsV5.v_ge_five_lower": 2,
-      "RobbinsV5.v_ge_five_three_halves": 2
+      "RobbinsV5.v_ge_five_three_halves": 2,
+      "RobbinsV5.v_one_eq_one": 0
     },
-    "witness_coverage": {
-      "RobbinsV5.v_one_eq_one": "inapplicable",
-      "RobbinsV5.v5_lower_certified": "inapplicable",
-      "RobbinsV5.v5_lower_three_halves": "inapplicable",
-      "RobbinsV5.v_ge_five_lower": "required",
-      "RobbinsV5.v_ge_five_three_halves": "required"
-    },
-    "nonvacuity": {
-      "RobbinsV5.v_one_eq_one": "True",
-      "RobbinsV5.v5_lower_certified": "True",
-      "RobbinsV5.v5_lower_three_halves": "True",
-      "RobbinsV5.v_ge_five_lower": "∃ (n : ℕ) (_ : 5 ≤ n), True",
-      "RobbinsV5.v_ge_five_three_halves": "∃ (n : ℕ) (_ : 5 ≤ n), True"
-    },
-    "witnesses": {
-      "RobbinsV5.v5_lower_certified": [],
-      "RobbinsV5.v5_lower_three_halves": [],
-      "RobbinsV5.v_ge_five_lower": [
-        "RobbinsV5.v_ge_five_lower_nonvacuous",
-        "RobbinsV5.v_ge_five_three_halves_nonvacuous"
+    "definition_tests": {
+      "affirmative": [
+        "RobbinsV5.sanity_history_pos",
+        "RobbinsV5.sanity_law_pos",
+        "RobbinsV5.sanity_rule_expectedRank_pos",
+        "RobbinsV5.sanity_rule_pos",
+        "RobbinsV5.sanity_rule_rank_pos",
+        "RobbinsV5.sanity_rule_time_pos",
+        "RobbinsV5.sanity_v_pos"
       ],
-      "RobbinsV5.v_ge_five_three_halves": [
-        "RobbinsV5.v_ge_five_lower_nonvacuous",
-        "RobbinsV5.v_ge_five_three_halves_nonvacuous"
-      ],
-      "RobbinsV5.v_one_eq_one": []
+      "negative": [
+        "RobbinsV5.sanity_history_neg",
+        "RobbinsV5.sanity_law_neg",
+        "RobbinsV5.sanity_rule_expectedRank_neg",
+        "RobbinsV5.sanity_rule_neg",
+        "RobbinsV5.sanity_rule_rank_neg",
+        "RobbinsV5.sanity_rule_time_neg",
+        "RobbinsV5.sanity_v_neg"
+      ]
     },
-    "surface": [
-      "RobbinsV5.v",
-      "RobbinsV5.Rule.expectedRank",
-      "RobbinsV5.Rule.rank",
-      "RobbinsV5.Rule.time",
-      "RobbinsV5.history",
-      "RobbinsV5.Rule",
-      "RobbinsV5.Rule.mk",
-      "RobbinsV5.law"
-    ],
     "domain_model_surface": [
       "RobbinsV5.v",
       "RobbinsV5.Rule.expectedRank",
@@ -1074,72 +1040,81 @@
       "RobbinsV5.Rule",
       "RobbinsV5.law"
     ],
+    "errors": [],
     "footguns": [
       {
-        "file": "Challenge",
-        "line": null,
-        "kind": "junk_value_api",
         "declaration": "RobbinsV5.Rule.expectedRank",
         "details": [
           "MeasureTheory.integral"
         ],
+        "file": "Challenge",
+        "kind": "junk_value_api",
+        "line": null,
         "source": "kernel"
       },
       {
-        "file": "Challenge",
-        "line": null,
-        "kind": "junk_value_api",
         "declaration": "RobbinsV5.v",
         "details": [
           "iInf"
         ],
+        "file": "Challenge",
+        "kind": "junk_value_api",
+        "line": null,
         "source": "kernel"
       },
       {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
         "declaration": "RobbinsV5.v5_lower_certified",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
         ],
+        "file": "Challenge",
+        "kind": "division_operator",
+        "line": null,
         "source": "kernel"
       },
       {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
         "declaration": "RobbinsV5.v5_lower_three_halves",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
         ],
+        "file": "Challenge",
+        "kind": "division_operator",
+        "line": null,
         "source": "kernel"
       },
       {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
         "declaration": "RobbinsV5.v_ge_five_lower",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
         ],
+        "file": "Challenge",
+        "kind": "division_operator",
+        "line": null,
         "source": "kernel"
       },
       {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
         "declaration": "RobbinsV5.v_ge_five_three_halves",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
         ],
+        "file": "Challenge",
+        "kind": "division_operator",
+        "line": null,
         "source": "kernel"
       }
     ],
+    "nonvacuity": {
+      "RobbinsV5.v5_lower_certified": "True",
+      "RobbinsV5.v5_lower_three_halves": "True",
+      "RobbinsV5.v_ge_five_lower": "∃ (n : ℕ) (_ : 5 ≤ n), True",
+      "RobbinsV5.v_ge_five_three_halves": "∃ (n : ℕ) (_ : 5 ≤ n), True",
+      "RobbinsV5.v_one_eq_one": "True"
+    },
+    "ok": true,
     "orphan_instances": [],
     "sanity_theorems": [
       {
@@ -1364,25 +1339,50 @@
         "statement": "RobbinsV5.rOne.expectedRank = 1"
       }
     ],
-    "definition_tests": {
-      "affirmative": [
-        "RobbinsV5.sanity_history_pos",
-        "RobbinsV5.sanity_law_pos",
-        "RobbinsV5.sanity_rule_expectedRank_pos",
-        "RobbinsV5.sanity_rule_pos",
-        "RobbinsV5.sanity_rule_rank_pos",
-        "RobbinsV5.sanity_rule_time_pos",
-        "RobbinsV5.sanity_v_pos"
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "RobbinsV5.v5_lower_certified": "4f59c5215e68462590201d4512ba6ebb592d139f8b9517cf5db80e0ae87dcf11",
+      "RobbinsV5.v5_lower_three_halves": "258f81e95ea8ad468d960d511c6bb54af1c644f960431a87086af5090b687537",
+      "RobbinsV5.v_ge_five_lower": "fc692cfaa78fe997ebbd0d68797d0d6127a2d3036ae814988402dd42fd30cfdf",
+      "RobbinsV5.v_ge_five_three_halves": "115aaf241ef42e4fcefcc06f2c717e6320c32d5f2a4f689890155108d10f49c9",
+      "RobbinsV5.v_one_eq_one": "47bccad93a58d8b5ec0e50dfd551432d7b1147337dbd3e01f8e40206210b2727"
+    },
+    "statements": {
+      "RobbinsV5.v5_lower_certified": "106240375709 / 2 ^ 36 ≤ RobbinsV5.v 5",
+      "RobbinsV5.v5_lower_three_halves": "3 / 2 ≤ RobbinsV5.v 5",
+      "RobbinsV5.v_ge_five_lower": "∀ (n : ℕ), 5 ≤ n → 106240375709 / 2 ^ 36 ≤ RobbinsV5.v n",
+      "RobbinsV5.v_ge_five_three_halves": "∀ (n : ℕ), 5 ≤ n → 3 / 2 ≤ RobbinsV5.v n",
+      "RobbinsV5.v_one_eq_one": "RobbinsV5.v 1 = 1"
+    },
+    "surface": [
+      "RobbinsV5.v",
+      "RobbinsV5.Rule.expectedRank",
+      "RobbinsV5.Rule.rank",
+      "RobbinsV5.Rule.time",
+      "RobbinsV5.history",
+      "RobbinsV5.Rule",
+      "RobbinsV5.Rule.mk",
+      "RobbinsV5.law"
+    ],
+    "witness_coverage": {
+      "RobbinsV5.v5_lower_certified": "inapplicable",
+      "RobbinsV5.v5_lower_three_halves": "inapplicable",
+      "RobbinsV5.v_ge_five_lower": "required",
+      "RobbinsV5.v_ge_five_three_halves": "required",
+      "RobbinsV5.v_one_eq_one": "inapplicable"
+    },
+    "witnesses": {
+      "RobbinsV5.v5_lower_certified": [],
+      "RobbinsV5.v5_lower_three_halves": [],
+      "RobbinsV5.v_ge_five_lower": [
+        "RobbinsV5.v_ge_five_lower_nonvacuous",
+        "RobbinsV5.v_ge_five_three_halves_nonvacuous"
       ],
-      "negative": [
-        "RobbinsV5.sanity_history_neg",
-        "RobbinsV5.sanity_law_neg",
-        "RobbinsV5.sanity_rule_expectedRank_neg",
-        "RobbinsV5.sanity_rule_neg",
-        "RobbinsV5.sanity_rule_rank_neg",
-        "RobbinsV5.sanity_rule_time_neg",
-        "RobbinsV5.sanity_v_neg"
-      ]
+      "RobbinsV5.v_ge_five_three_halves": [
+        "RobbinsV5.v_ge_five_lower_nonvacuous",
+        "RobbinsV5.v_ge_five_three_halves_nonvacuous"
+      ],
+      "RobbinsV5.v_one_eq_one": []
     }
   }
 }

@@ -76,7 +76,9 @@ def Epen (D z : ℕ) : ℕ → ℕ
 
 /-! ## Cell integral and chord (section 5.1, 5.2) -/
 
-/-- `2 int over [Pa, Pb] of min (a0 + a1 X, b0 - b1 X) dX`, rounded down (section 5.1). -/
+/-- For `Pa < Pb`, `a1 > 0` and `b1 ≥ 0`, an integer lower bound on
+`2 int over [Pa, Pb] of min (a0 + a1 X, b0 - b1 X) dX` (section 5.1). In the crossing case the
+crossing is rounded down to an integer and `2 (a1 + b1)` is deducted. -/
 def cell2 (Pa Pb a0 a1 b0 b1 : ℤ) : ℤ :=
   let k := a1 + b1
   let da := a0 - b0 + k * Pa

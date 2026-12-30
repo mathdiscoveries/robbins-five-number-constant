@@ -34,59 +34,59 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1080/01966324.1991.10737295",
+      "identifier": "10.1080/01966324.1991.10737295",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.2307/3214770",
+      "identifier": "10.2307/3214770",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.2307/1428183",
+      "identifier": "10.2307/1428183",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1007/978-1-4612-0749-8_1",
+      "identifier": "10.1007/978-1-4612-0749-8_1",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1239/jap/1110381374",
+      "identifier": "10.1239/jap/1110381374",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1239/jap/1238592113",
+      "identifier": "10.1239/jap/1238592113",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1239/jap/1324046028",
+      "identifier": "10.1239/jap/1324046028",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.14708/ma.v44i1.1138",
+      "identifier": "10.14708/ma.v44i1.1138",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1017/jpr.2016.103",
+      "identifier": "10.1017/jpr.2016.103",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.23899928",
+      "identifier": "10.5281/zenodo.23899928",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.25266731",
+      "identifier": "10.5281/zenodo.25266731",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "scheme": "doi"
     }
   ]
 }
