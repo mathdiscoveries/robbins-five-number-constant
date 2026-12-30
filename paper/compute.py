@@ -239,8 +239,9 @@ def verify_worked_state(gpt: list[int]) -> dict[str, object]:
     """Evaluate the backward step at t = 1, k = (11, 11, 11, 11).
 
     All coordinates are forgotten, so there is no tail, no rank credit and
-    mu = 0; the cells are [p_{i-1}, p_i] with p_0 = 0, p_i = gpt_{i-1} for
-    i <= 11 and p_12 = D. On cell i the lines are A(X) = D^2 + 4 D X and
+    mu = 0. Integrate over the cell closures [p_{i-1}, p_i], with p_0 = 0,
+    p_i = gpt_{i-1} for 1 <= i <= 11, and p_12 = D.
+    On cell i the lines are A(X) = D^2 + 4 D X and
     B(X) = D N_i + S_i (p_i - X), and tau = floor(R / (2 D^2)).
     """
     den = 1 << 36
@@ -389,8 +390,9 @@ def discrete_relaxation(n: int, c: float, lower: list[float],
     a = [0.0] + [c / (n - k + c) for k in range(1, n)] + [1.0]
 
     def later(k: int) -> tuple[float, list[tuple[float, float]]]:
-        # The rank A_k among the later scores of the later score selected by
-        # the reference rule, and its stopping weights (a_j, w_j).
+        # The expected rank A_k of the score selected by the reference rule
+        # among the remaining scores, and the thresholds and stopping
+        # probabilities (a_j, w_j).
         rank, live, kinks = 0.0, 1.0, []
         for j in range(k + 1, n + 1):
             w = live * a[j]
