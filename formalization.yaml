@@ -55,16 +55,18 @@ sources:
     id: "doi:10.5281/zenodo.23124501"
     type: other
     location: "https://doi.org/10.5281/zenodo.23124501"
-    relationship: other
+    relationship: adapts
     author_endorsement: n/a
     note: >-
-      Vendored Apache 2.0 dependency modules under `Robbins/` (ported to Lean
-      4.35 `module` syntax from commit
-      01b5ac243000d1ba4a772628383f1d1ec03839b1, tag v1.1.0, version DOI
-      10.5281/zenodo.24184136) providing Robbins/Statement.lean,
-      Robbins.v_monotone, and the Robbins.Cert.SO second-order relaxation
-      soundness framework (Robbins.Cert.SO.K.le_v_of_chainSO resting on
-      Robbins.Cert.SO.le_v_of_tables). Full paper and Lean sources read.
+      RobbinsV5.v5_lower_certified applies the second-order relaxation method
+      of this work (Theorem 4.3 in the integer form of Corollary B.4, in Lean
+      Robbins.Cert.SO.K.le_v_of_chainSO resting on
+      Robbins.Cert.SO.le_v_of_tables) to a new n = 5, m = 4 table, and
+      RobbinsV5.v_ge_five_lower uses its Theorem 2.3 (Robbins.v_monotone).
+      These modules and Robbins/Statement.lean are vendored Apache 2.0
+      dependency modules under `Robbins/` (ported to Lean 4.35 `module` syntax
+      from commit 01b5ac243000d1ba4a772628383f1d1ec03839b1, tag v1.1.0, version
+      DOI 10.5281/zenodo.24184136). Full paper and Lean sources read.
   - title: "Remarks on the secretary problem"
     authors:
       - "Herbert Robbins"
@@ -84,11 +86,17 @@ sources:
     id: "doi:10.2307/3214770"
     type: paper
     location: "https://doi.org/10.2307/3214770"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
     note: >-
-      J. Appl. Probab. 30(3) (1993), 616-626. Full text of author's copy read
-      (Sections 1-4, Tables 1-3): monotonicity V(n) <= V(n+1), reported
+      J. Appl. Probab. 30(3) (1993), 616-626. Theorem 2 proves that V(n) is
+      nondecreasing in n, and likewise the truncated values.
+      RobbinsV5.v_ge_five_lower uses the monotonicity V(n) <= V(n+1) to pass
+      from n = 5 to every n >= 5. Its Lean proof, Robbins.v_monotone (vendored
+      from mt0-svg/robbins-problem), carries out the idea of Theorem 2 by
+      inserting a maximum, without conditional expectations. The truncated
+      values are not formalized. Full text of author's copy read
+      (Sections 1-4, Tables 1-3), which for context also has the reported
       memoryless value v_ml(5) ~ 1.586131 (six digits as printed), truncated-loss
       lower bounds W_5^(1), W_5^(2), W_5^(3) <= V(5) with floating-point values
       1.3803, 1.4991, 1.5509 reported without an error bound, and floating-point
@@ -100,13 +108,15 @@ sources:
     id: "doi:10.2307/1428183"
     type: paper
     location: "https://doi.org/10.2307/1428183"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
     note: >-
-      Advances in Applied Probability 28(3) (1996), 828-852. Crossref
-      metadata verified; paywalled publisher full text not read; V(3) closed
-      form and monotonicity cited via Dendievel-Swan (2016) and
-      mt0-svg/robbins-problem (2026).
+      Advances in Applied Probability 28(3) (1996), 828-852. Its monotonicity
+      V(n) <= V(n+1), as quoted in mt0-svg, Theorem 2.3, is proved in Lean as
+      Robbins.v_monotone by inserting a maximum, and
+      RobbinsV5.v_ge_five_lower uses it. The value of V(3), cited via
+      Dendievel-Swan (2016) and mt0-svg/robbins-problem (2026), is context
+      only. Crossref metadata verified; the original was not read (paywalled).
   - title: "Half-prophets and Robbins' problem of minimizing the expected rank"
     authors:
       - "F. Thomas Bruss"
@@ -332,7 +342,10 @@ acknowledgements: >-
   tag v1.1.0, Zenodo 10.5281/zenodo.23124501) providing Robbins/Statement.lean,
   Robbins.v_monotone, and the Robbins.Cert.SO soundness framework
   (Robbins.Cert.SO.K.le_v_of_chainSO resting on Robbins.Cert.SO.le_v_of_tables).
-  Literature referenced for mathematical context (see
+  The monotonicity V(n) <= V(n+1) is due to Bruss and Ferguson (1993,
+  Theorem 2) and to Assaf and Samuel-Cahn (1996, as quoted in mt0-svg,
+  Theorem 2.3). Literature referenced for this step and for mathematical
+  context (see
   https://mathdiscoveries.org/results/robbins-five-number-constant):
   H. Robbins (1991, doi:10.1080/01966324.1991.10737295), F. T. Bruss and
   T. S. Ferguson (1993, doi:10.2307/3214770), D. Assaf and E. Samuel-Cahn

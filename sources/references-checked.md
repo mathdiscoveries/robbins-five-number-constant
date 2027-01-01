@@ -67,8 +67,9 @@ All 13 references verified live via Crossref, arXiv, or Zenodo APIs (2026-12-14)
 - **D. Assaf and E. Samuel-Cahn (1996)**, *The secretary problem: minimizing the expected
   rank with I.I.D. random variables*, *Advances in Applied Probability* **28**(3), 828–852,
   `https://doi.org/10.2307/1428183`.
-  **Read depth:** Crossref metadata verified; paywalled full text not read ($V(3)$ closed
-  form and monotonicity cited via `dendievelswan2016` and `mt0svg2026`).
+  **Read depth:** Crossref metadata verified; paywalled full text not read (value of
+  $V(3)$ cited via `dendievelswan2016` and `mt0svg2026`; monotonicity
+  $V(n) \le V(n+1)$ cited via `mt0svg2026`, Theorem 2.3, quoted below).
 - **F. T. Bruss (2005)**, *What is known about Robbins' problem?*, *J. Appl. Probab.*
   **42**(1), 108–120, `https://doi.org/10.1239/jap/1110381374`.
   **Read depth:** Crossref metadata and zbMATH review verified; paywalled full text not read
@@ -88,3 +89,23 @@ All 13 references verified live via Crossref, arXiv, or Zenodo APIs (2026-12-14)
   `https://doi.org/10.1017/jpr.2016.103`.
   **Read depth:** Crossref metadata verified; paywalled full text not read (asymptotic
   context confirmed via `gm2026`, `mt0svg2026`).
+
+## Cited Places
+
+Added on 2027-01-01, together with the note on monotonicity in the entry of Assaf and Samuel-Cahn
+(1996). Reference [2] in the quoted words is that work, and [8] is Bruss and Ferguson (1993).
+
+```json
+{
+  "standard": "cited-places v1",
+  "places": [
+    {
+      "key": "mt0svg2026",
+      "place": "Theorem 2.3",
+      "opened": "https://doi.org/10.5281/zenodo.24184136",
+      "edition": "v1.1.0 (Zenodo, 2026), Section 2.2, p. 4",
+      "words": "The second result is the monotonicity of V(n), due to Bruss and Ferguson [8, Theorem 2] and to Assaf and Samuel-Cahn [2, Theorem 3.1]. Appendix A gives a proof by insertion of a maximum at a random position, which uses no conditional expectation. Theorem 2.3. For every n ≥ 1, V(n) ≤ V(n + 1)."
+    }
+  ]
+}
+```

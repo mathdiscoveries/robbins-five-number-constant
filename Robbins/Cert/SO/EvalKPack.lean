@@ -17,7 +17,7 @@ public import Robbins.Cert.SO.EvalKSound
 /-!
 # The packed tables of the second-order kernel evaluator
 
-Literals of 16 packed states (`decLit`, `litOf`), the binary tree of the lookups (`bld`, `bget`,
+Literals of up to 16 packed states (`decLit`, `litOf`), the binary tree of the lookups (`bld`, `bget`,
 `depth`, `lkSt`), and `chunkCheck` against the decoded states (`chunkCheck_lall2`).
 -/
 

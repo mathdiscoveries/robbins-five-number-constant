@@ -19,7 +19,7 @@ public import Robbins.Cert.SO.EvalKDefs
 /-!
 # Decoding the claimed tables, the check of time `n`, the chain
 
-The claimed tables `T_1, ..., T_n` of a run (lists of literals of 16 packed states, the format of
+The claimed tables `T_1, ..., T_n` of a run (lists of literals of up to 16 packed states, the format of
 Robbins/Cert/SO/EvalK.lean) form a `ChainSO` when every step `t < n` passes `checkStep` and the
 table of time `n` passes `checkLast`. A step is checked by several kernel checks `checkRange` on
 ranges of literals that cover the table (`checkRange_join`, `checkStep_of_checkRange`).

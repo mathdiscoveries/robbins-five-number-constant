@@ -88,7 +88,7 @@ public import Robbins.Cert.SO.EvalK
 /-!
 # The decoded tables of a second-order run
 
-A claimed table is a list of literals of 16 packed states (Robbins/Cert/SO/EvalK.lean). Its states
+A claimed table is a list of literals of up to 16 packed states (Robbins/Cert/SO/EvalK.lean). Its states
 in rank order are `decAll d T`; the state of a sorted tuple `k` is the one of rank `rank k` (the rank
 of section 2 of the format), and `uhOf`, `sgOf` read its fields. `TableOK g d t T`: the table has one
 state per sorted tuple of local indices of `G_t`, and the decoded state of index `idx` is the field

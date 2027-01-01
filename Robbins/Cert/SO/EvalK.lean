@@ -527,7 +527,7 @@ noncomputable def tcStop (tp : Tp) (pd : PD) (isTop : Bool) (beta : Nat) (A : Ac
       (Nat.add A.lm (ownLam (Nat.div (Nat.sub beta pd.A1) DS) pd.own (bsel isTop tp.topF 0)))
       A.lm)
 
-/-- The chord of the cases `beta > A1`, `S > 0`: `h` when `beta + S ≤ A0`, else section 5.2. -/
+/-- The chord of the cases `beta < A1`, `S > 0`: `h` when `beta + S ≤ A0`, else section 5.2. -/
 noncomputable def qCont (a1 : Nat) (pd : PD) (beta S : Nat) : Nat :=
   bsel (Nat.ble (Nat.add beta S) pd.A0) pd.h (chord pd.pa pd.pb pd.a0 a1 beta pd.sig S)
 
@@ -542,7 +542,7 @@ noncomputable def topCell (a1 : Nat) (tp : Tp) (pd : PD) (isTop : Bool) (beta : 
     (tcRest a1 pd beta (bsel isTop pd.sp (Nat.add pd.sp tp.PmW))
       (bsel isTop pd.cp (Nat.add pd.cp tp.PmF)) A)
 where
-  /-- The cases `beta > A1`: no own-cell credit (`gap ≤ 0`). -/
+  /-- The cases `beta < A1`: no own-cell credit (`gap ≤ 0`). -/
   tcRest (a1 : Nat) (pd : PD) (beta S cP : Nat) (A : Acc) : Acc :=
     bsel (Nat.ble beta pd.A0)
       (Acc.mk (Nat.add A.rp (Nat.mul pd.h2 beta)) (Nat.add A.rn pd.ssq) (accAdd a1 pd beta S cP A.ac)
@@ -706,7 +706,7 @@ noncomputable def lall2 {α : Type} (f : α → Nat → Bool) (l1 : List α) (l2
 def depth (len : Nat) : Nat := Nat.log2 (2 * len - 1)
 
 /-- The check of the states `sts` (rank order) against the literals `lits` of the claimed table,
-16 states per literal, with nothing left over on either side. The loop runs over the literals. -/
+up to 16 states per literal, with nothing left over on either side. The loop runs over the literals. -/
 noncomputable def chunkCheck {α : Type} (f : α → Nat → Bool) (W MW : Nat) (lits : List Nat) :
     List α → Bool :=
   @List.rec Nat (fun _ => List α → Bool)
@@ -736,7 +736,7 @@ where
 /-! ## A step in several kernel checks -/
 
 /-- `chunkCheck` restricted to the literals `lo .. hi - 1` (index `j` from `0`): every literal is
-decoded and aligned with its 16 states and nothing is left over on either side, as in `chunkCheck`,
+decoded and aligned with the next block of at most 16 states and nothing is left over on either side, as in `chunkCheck`,
 but `f` runs on the states of those literals only. -/
 noncomputable def rangeLoop {α : Type} (f : α → Nat → Bool) (W MW lo hi : Nat) (lits : List Nat) :
     List α → Nat → Bool :=

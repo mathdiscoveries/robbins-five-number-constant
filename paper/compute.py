@@ -329,7 +329,8 @@ def verify_small_benchmarks_and_prior_work() -> dict[str, object]:
             hi = mid
     # E[h(1, 5)] = 1 + int_0^{x0} 4x dx + int_{x0}^1 (1 - x)^4 dx
     #            = 1 + 2 x0^2 + (1 - x0)^5 / 5.
-    # For x in [lo, hi], min(4x, (1-x)^4) is bracketed monotonically.
+    # Bound the two terms of the integrated expression separately.
+    # On [lo, hi], 2x^2 increases and (1 - x)^5 / 5 decreases.
     eh_lo = F(1) + 2 * lo**2 + (1 - hi) ** 5 / 5
     eh_hi = F(1) + 2 * hi**2 + (1 - lo) ** 5 / 5
     assert round_fraction_decimal(eh_lo, 4) == '1.1333'
